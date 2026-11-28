@@ -773,7 +773,7 @@
 
 <script>
 'use strict';
-const APP_VERSION = '1.35.0';
+const APP_VERSION = '1.36.0';
 
 /* =========================================================================
    USTAWIENIA + STORAGE (localStorage, offline-first)
@@ -1003,7 +1003,19 @@ function dipsExercise(){
 
 /* ---- Protokoły chwytotablicy (A/B/C + własny) ---------------------------
    Wspólne zasady bezpieczeństwa dopisywane są do każdego wariantu. */
+const HB_LACZENIE = {t:'Jak łączyć protokoły (np. siła + kapilaryzacja)', h:'<ul>'
+  + '<li><b>C albo C+ (siła) + A (kapilaryzacja) — tak.</b> Najlepiej A następnego dnia. W jednej sesji: najpierw C albo C+, 10–15 min przerwy, potem A — lekko. Gotowe zestawy <b>„C → A"</b> i <b>„C+ → A"</b> są w Timerach, w części Chwytotablica.</li>'
+  + '<li><b>C albo C+ + D — tak</b>, tak samo jak z A. A i D to ten sam rodzaj pracy — w jednej sesji wybierz jedno.</li>'
+  + '<li><b>A + B — tak, w tym samym tygodniu</b> (moduł „Wytrzymałość siłowa": A 2–3 razy, B raz), ale nie w jednej sesji.</li>'
+  + '<li><b>B + C albo C+ — nie:</b> ani w jednej sesji, ani dzień po dniu — co najmniej 48 h przerwy.</li>'
+  + '<li><b>C + C+ — nie:</b> to ten sam bodziec; C+ zastępuje C na blok 4–6 tygodni.</li>'
+  + '<li><b>A + D — bez sensu:</b> oba lekkie, robią podobną rzecz — wybierz jedno.</li>'
+  + '<li>Zwisy 10/5 z planu na linę traktuj jak B (intensywne).</li></ul>'
+  + '<b>Dlaczego siła przed A, a nie odwrotnie:</b> siła maksymalna wymaga świeżych palców. Pełne A zrobione wcześniej zostawia w przedramionach zmęczenie na kilkadziesiąt minut — zwisy C są wtedy słabszym bodźcem, a zmęczone palce łatwiej „łamią" półzamknięcie w pełny crimp. A (ok. 40%) świeżości nie potrzebuje — po C najwyżej mocniej odciążysz się stopą. Kilka lekkich zwisów na początku sesji to rozgrzewka palców, nie A. W dniu z samym A robisz je od razu po rozgrzewce.'
+  + '<br><br><b>Limity:</b> najwyżej 3 intensywne dni na 7 (wspinanie i buldery, B, C, C+, 10/5); między bulderami a B, C albo C+ co najmniej 48 h; A i D wolno dzień po intensywnym dniu, jeśli naprawdę są lekkie.'
+  + '<br><br><b>Przykładowy tydzień — siła boulderowa + kapilaryzacja:</b> pon — buldery · wt — A · czw — zestaw „C+ → A" · sob — buldery. W planie na linę limit intensywnych dni jest już zajęty (buldery, ściana, 10/5) — tam dokładasz najwyżej A, bez C i C+.'};
 const HANGBOARD_SAFETY = [
+  HB_LACZENIE,
   {t:'Zasady wspólne dla każdego protokołu', h:'<ul><li><span class="warn"><b>Nigdy full crimp</b></span> (pełny zamknięty chwyt z kciukiem dociskającym palce) — bez wyjątków, niezależnie od protokołu. Z modelowania biomechanicznego wynika, że zamknięty crimp obciąża bloczek A2 wielokrotnie (rzędu 36×) mocniej niż chwyt otwarty — wybór chwytu to największy pojedynczy czynnik ryzyka, na który masz wpływ.</li><li>Żadnych chwytów na jeden ani dwa palce, żadnego campusowania (puszczania i łapania w locie).</li><li>Wejście i zejście z tablicy <b>zawsze przez stopień lub szczebel</b> — nigdy zeskok, zwłaszcza na końcu ostatniej serii.</li><li>Tablica tylko <b>na początku treningu</b>, po pełnej rozgrzewce palców — nigdy na zmęczonych palcach po innych ćwiczeniach.</li><li>Rano sztywne lub bolące palce = dziś bez tablicy. Reszta treningu zostaje.</li></ul>'},
   {t:'Ile razy w tygodniu — limity dla palców', h:'Liczy się <b>każdy intensywny dzień dla palców</b> — sesja na ścianie tak samo jak Protokół B czy C. Zasady planu:<ul><li>Maksymalnie <b>3 intensywne dni na 7</b> (wspinanie + Protokół B/C/tablica własna łącznie).</li><li><b>Nigdy dwie intensywne dzień po dniu.</b> Dzień po intensywnej sesji dozwolona jest wyłącznie praca niskointensywna (Protokół A lub D) albo przerwa.</li><li>Między wspinaniem a intensywną tablicą minimum <b>48 godzin</b>. Lekka tablica dzień po wspinaniu jest w porządku.</li></ul><b>Dlaczego tak:</b> po ciężkiej sesji siła mięśni zginaczy wraca w około dobę, ale bilans kolagenu w ścięgnie jest we wczesnej fazie (pierwsze 24–36 h) przejściowo ujemny i przewaga syntezy przychodzi dopiero później — dlatego różnicujemy intensywność sąsiednich dni zamiast układać dwa ciężkie dni z rzędu.'},
   {t:'Progi: kiedy utrzymać plan, kiedy cofnąć, kiedy przerwać', h:'<ul><li><b>Utrzymaj plan</b>, jeśli: brak porannej sztywności palców trwającej ponad 30 minut, brak bólu punktowego u podstawy palca lub przy paliczku środkowym (bloczki A2/A4), siła chwytu stabilna.</li><li><b>Cofnij się o etap</b> (mniej serii, większe odciążenie, tylko lekkie protokoły), jeśli: pojawia się poranna sztywność, siła chwytu spada, poczucie „gotowości" poniżej 100% utrzymuje się ponad 48 h.</li><li><span class="warn"><b>Przerwij i skonsultuj</b></span>, jeśli: ból punktowy nad bloczkiem, obrzęk stawu środkowego palca (PIP), jakikolwiek trzask/„pop", ból przy zgięciu palca z oporem.</li></ul>Prosty autotest raz w tygodniu: powtarzalny maksymalny zwis na świeżych palcach, zawsze w tych samych warunkach. Spadek wyniku o więcej niż ~10% to sygnał przeciążenia, zanim cokolwiek zaboli.'},
@@ -1103,6 +1115,29 @@ const HANGBOARD_PROTOCOLS = {
   },
 };
 
+function hbCombo(key){
+  const c = getProtocol(key), a = getProtocol('A');
+  const cName = key === 'CP' ? 'C+' : 'C';
+  const ph = [];
+  for(let i = 1; i <= c.series; i++){
+    ph.push({label:`${cName} · zwis ${i}/${c.series}`, seconds:c.hang, kind:'work'});
+    if(i < c.series) ph.push({label:`${cName} · przerwa`, seconds:c.seriesRest, kind:'seriesRest'});
+  }
+  ph.push({label:'Przerwa przed A — zmień listwę na dużą, przygotuj odciążenie stopą', seconds:720, kind:'seriesRest'});
+  for(let i = 1; i <= a.series; i++){
+    for(let r = 1; r <= a.reps; r++){
+      ph.push({label:`A · seria ${i}/${a.series} · zwis ${r}/${a.reps}`, seconds:a.hang, kind:'work'});
+      if(r < a.reps) ph.push({label:`A · seria ${i}/${a.series} · luz`, seconds:a.hangRest, kind:'rest'});
+    }
+    if(i < a.series) ph.push({label:'A · przerwa między seriami', seconds:a.seriesRest, kind:'seriesRest'});
+  }
+  const min = Math.round(ph.reduce((t, p) => t + p.seconds, 0) / 60);
+  return {id:'hangboard_combo_' + key, kind:'guided', pumpLog:false,
+    name:`Zestaw: ${key === 'CP' ? 'budowanie siły (C+)' : 'siła (C)'} → kapilaryzacja (A)`,
+    sub:`${cName}: ${c.series} × ${c.hang} s · 12 min przerwy · A: ${a.series} × ${a.reps} × (${a.hang} s / ${a.hangRest} s) · ok. ${min} min`,
+    intro:`Cała sesja na jednym timerze: najpierw <b>${cName}</b> na świeżych palcach, potem 12 minut przerwy, na końcu <b>A</b> — lekko (ok. 40%, duża listwa, chwyt otwarty, odciążenie stopą). Przed startem pełna rozgrzewka palców. Liczby biorą się z protokołów ${cName} i A — także Twoje zmiany „✎". Sesja liczy się jako intensywny dzień dla palców (przez ${cName}).`,
+    phases:ph, tech:[HB_LACZENIE]};
+}
 function getProtocol(key){
   return applyHangboardOverride(HANGBOARD_PROTOCOLS[key]);
 }
@@ -3150,6 +3185,7 @@ function rebuildRegistry(){
   // Plan na linę: ćwiczenia antagonistyczne i core (też do dokładania), mobilność, oddech, ściana
   EXERCISE_CATALOG = EXERCISE_CATALOG.concat(linaExList(), kostkaExList());
   [LINA_HIPS, LINA_ANKLE_HIPS, LINA_WALL_WARMUP, LINA_WALL_COOL].forEach(b=>{ GLOBAL_REGISTRY[b.id] = {type:'warmup', data:b}; });
+  ['C','CP'].forEach(k => { const b = hbCombo(k); GLOBAL_REGISTRY[b.id] = {type:'guided', data:b}; });
   [LINA_BREATH, linaCircuits(3), linaAutoSeries(1, 3, '5A', 'wzrok na stopniu, aż stopa go obciąży')]
     .forEach(b=>{ GLOBAL_REGISTRY[b.id] = {type:'guided', data:b}; });
   // Katalog pojedynczych ćwiczeń — także te, których nie ma w planie tygodnia (np. ławka rzymska)
@@ -4668,7 +4704,7 @@ function pickPump(btn){
 function renderGuidedBody(data){
   const log = (loadEntry(state.selectedDate).exercises || {})[data.id];
   pumpPicked = log && log.pump != null ? log.pump : null;
-  let html = '';
+  let html = String(data.id || '').startsWith('hangboard') ? limitsBannerHTML(checkFingerLimits('hangboard', data.id)) : '';
   if(data.intro) html += `<div class="notes-box" style="margin-top:0;">${data.intro}</div>`;
   if(data.phases && data.phases.length){
     html += `<div class="card">` + timerRingHTML() + `</div>`;
@@ -6129,6 +6165,11 @@ function renderTools(){
     const p = getProtocol(k);
     html += launchRow('proto:'+k, p.name, protoSummary(p), `openProtocol('${k}')`);
   });
+  html += `<div class="meta" style="margin:14px 0 8px;">Zestawy łączone — siła, a potem kapilaryzacja w jednej sesji</div>`;
+  ['C','CP'].forEach(k=>{
+    const b = hbCombo(k);
+    html += launchRow('ex:'+b.id, b.name, b.sub, `openFromTools('${b.id}')`);
+  });
 
   const presets = getPresets();
   if(presets.length){
@@ -6170,7 +6211,7 @@ function renderTools(){
     const r = GLOBAL_REGISTRY[id];
     if(r.type === 'warmup') warmups.push(r);
     else if(r.type === 'exercise') exercises.push(r);
-    else if(r.type === 'guided') guided.push(r);
+    else if(r.type === 'guided' && !id.startsWith('hangboard_combo')) guided.push(r);
   }
 
   const rows = list => list.map(r => launchRow('ex:'+r.data.id, r.data.name, exSummary(r.data), `openFromTools('${r.data.id}')`)).join('');
