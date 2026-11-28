@@ -1,6 +1,6 @@
 /* Service worker — offline-first, aktualizacja w tle.
    Przy każdej nowej wersji aplikacji podbij CACHE_VERSION. */
-const CACHE_VERSION = 'trener-fbw-v47';
+const CACHE_VERSION = 'trener-fbw-v48';
 const ASSETS = [
   './',
   './index.html',
