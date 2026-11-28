@@ -773,7 +773,7 @@
 
 <script>
 'use strict';
-const APP_VERSION = '1.34.0';
+const APP_VERSION = '1.35.0';
 
 /* =========================================================================
    USTAWIENIA + STORAGE (localStorage, offline-first)
@@ -1845,6 +1845,20 @@ function customHangboard(cfg, name){
   };
 }
 
+/* Kostka po skręceniu (jesień 2026, przewlekle niewydolne więzadło skokowo-strzałkowe przednie):
+   stała stabilizacja przed treningiem siłowym, 2–3 razy w tygodniu. Bez skoków — zasada Achillesa. */
+const ANKLE_STALE = {
+  id:'kostka_stale', kind:'warmup', crumb:'KOSTKA', doneLabel:'Oznacz jako zrobione',
+  name:'Kostka: stabilizacja (stały element, ok. 8 min)',
+  intro:'Po skręceniu kostki — na stałe, przed treningiem siłowym. Ćwiczenia równowagi i mięśni strzałkowych to jeden z najlepiej sprawdzonych sposobów, żeby kostka nie skręciła się ponownie. Bez ortezy, przy ścianie albo krześle; zaczynasz od nogi po urazie. Bez skoków (Achilles).',
+  steps:[
+    {label:'Stanie na jednej nodze na poduszce — 3 × 30 s na nogę', seconds:30, sets:6, desc:'Z zadaniem: oczy zamknięte, obracanie głowy albo rzut piłką o ścianę. Gdy jest łatwo — na desce balansowej.'},
+    {label:'Sięganie wolną stopą w 3 kierunkach (litera Y) — 2 × 4 na kierunek', reps:'2 × 4 na nogę', desc:'Stoisz na jednej nodze, drugą sięgasz: do przodu, w tył po skosie do środka, w tył po skosie na zewnątrz. Lekko dotykasz podłogi i wracasz, kolano nad stopą.'},
+    {label:'Guma: stopa na zewnątrz — 2 × 15 na nogę', reps:'2 × 15', desc:'Siedząc, guma wokół przodostopia. Szybko wypchnij stopę na zewnątrz, wracaj przez 3 s. To mięśnie, które chronią przed skręceniem do środka.'},
+    {label:'Chodzenie bokiem z gumą nad kolanami — 2 × 10 m', reps:'2 × 10 m w każdą stronę', desc:'Lekki przysiad, stopy równolegle, kolana nie uciekają do środka.'},
+    {label:'Zejście ze stopnia na jedną nogę z zatrzymaniem — 2 × 5 na nogę', reps:'2 × 5 na nogę', desc:'Niski stopień (ok. 20 cm). Schodzisz w przód na jedną nogę — bez skoku — i zatrzymujesz się na 2 s: kolano nad stopą, stopa nie wykręca się. Uczy lądowania przy schodzeniu z bulderów.'},
+  ]
+};
 function buildWeek(){
   const EX_PISTOL = {
     id:'E3', name:'Pistol squat z deficytu', sets:5, repsRange:'3–5 powt. na nogę', rest:180,
@@ -2334,7 +2348,7 @@ function buildWeek(){
     A: { key:'gumA', type:'strength', title:'Gumy A — Push + core',
       blocks:[GUM_WARMUP, {id:'block_main', name:'Część główna', kind:'exercises', items:[G01,G02,G03,G04,G05,G06].map(prepEx)}, COOLDOWN] },
     B: { key:'gumB', type:'strength', title:'Gumy B — Nogi + core',
-      blocks:[GUM_WARMUP, {id:'block_main', name:'Część główna', kind:'exercises', items:[G07,G08,G09,G10,G11,G12].map(prepEx)}, COOLDOWN] },
+      blocks:[GUM_WARMUP, ANKLE_STALE, {id:'block_main', name:'Część główna', kind:'exercises', items:[G07,G08,G09,G10,G11,G12].map(prepEx)}, COOLDOWN] },
     C: { key:'gumC', type:'strength', title:'Gumy C — Pull + kondycja',
       blocks:[GUM_WARMUP, {id:'block_main', name:'Część główna', kind:'exercises', items:[G13,G14,G15,G16,G17,G18,G19].map(prepEx)}, COOLDOWN] },
   };
@@ -2372,6 +2386,7 @@ function buildWeek(){
     key:'mon', label:'Pon', type:'strength', title:'Blok nóg + core',
     blocks:[
       GENERAL_WARMUP,
+      ANKLE_STALE,
       { id:'block_main', name:'Ćwiczenia główne', kind:'exercises', items:[
         {...EX_PISTOL, cue: EX_PISTOL.cue + ' Dziś seria 1 = pomiar: maks. powtórzeń na każdą nogę, bez deficytu.'},
         EX_NORDIC,
@@ -2387,6 +2402,7 @@ function buildWeek(){
     key:'thu', label:'Czw', type:'strength', title:'Moduł A + chwytotablica',
     blocks:[
       GENERAL_WARMUP,
+      ANKLE_STALE,
       FINGER_WARMUP,
       {...getProtocol('A'),
         name:'Chwytotablica — Protokół A (wytrzymałość siłowa: baza)',
@@ -2573,7 +2589,7 @@ function moduleDay(pos, slot, label){
   const hb = hbForSlot(pos, slot);
   const sel = rotSession(mod.items, MODULE_ROT[letter], Math.floor(q / 3));
   const items = pos.deload ? applyDeload(sel.items) : sel.items;
-  const blocks = [GENERAL_WARMUP];
+  const blocks = [GENERAL_WARMUP, ANKLE_STALE];
   if(hb) blocks.push(FINGER_WARMUP, hb);
   blocks.push({id:'block_main', name:mod.title, kind:'exercises', items, rotInfo:sel.info});
   blocks.push(COOLDOWN);
@@ -4373,7 +4389,7 @@ function linaHomeA(iso){
   const all = [lx('E3', {sets:3}), lx('E6', {sets:3}), linaEx('L02'), linaEx('L01'),
     lx('E9', {sets:3, repsRange:'8 powt.'}), lx('E12', {sets:2, repsRange:'20 powt.'})].filter(Boolean);
   const sel = rotSession(all, {core:['E3','E6','L02','E9'], rot:['L01','E12']}, weekNo(iso || todayISO()));
-  return [GUM_WARMUP,
+  return [GUM_WARMUP, ANKLE_STALE,
     {id:'block_main', name:'Przysiad jednonóż, antagoniści, core', kind:'exercises', items:sel.items, rotInfo:sel.info},
     LINA_HIPS, LINA_BREATH];
 }
@@ -4393,7 +4409,7 @@ function linaHomeB(iso){
   const calf = applyLevel(calfExercise());   // poziom z drabinki wspięć, w planie na linę maks. 3 serie
   items.push(lx('E14', {sets:3}), linaEx('L03'), linaEx('L04'), applyExerciseOverride({...calf, sets:Math.min(calf.sets, 3)}));
   const sel = rotSession(items.filter(Boolean), {core:['E15','E8','E14','E10'], rot:['L03','L04']}, weekNo(iso));
-  return {noDips, blocks:[GUM_WARMUP,
+  return {noDips, blocks:[GUM_WARMUP, ANKLE_STALE,
     {id:'block_main', name:'Noga, pchanie, podciąganie, łokcie, stopy', kind:'exercises', items:sel.items, rotInfo:sel.info},
     LINA_ANKLE_HIPS, LINA_BREATH]};
 }
@@ -4450,7 +4466,7 @@ function linaMakeDay(slot, iso, st){
     }
     case 'homeBmob': return S('Dom B — tylko mobilność i oddech', '🧘', [LINA_ANKLE_HIPS, LINA_BREATH],
       'Jutro dodatkowy dzień na ścianie, więc dziś zgodnie z planem tylko mobilność i oddech.');
-    case 'hb': return S('Dom: chwytotablica 10/5 + core', '✋', [FINGER_WARMUP, linaIH(st), linaCoreBlock(), COOLDOWN],
+    case 'hb': return S('Dom: chwytotablica 10/5 + core', '✋', [ANKLE_STALE, FINGER_WARMUP, linaIH(st), linaCoreBlock(), COOLDOWN],
       'Jedyna sesja palców w domu. Rozgrzewka palców pełna, 12–15 min (dokument podaje 5).');
     case 'testD': return S('Dom: test palców D + core', '✋', [FINGER_WARMUP, linaTestBlock('D'), linaCoreBlock(), COOLDOWN],
       'Test zamiast zwisów — tylko w dniu bez innego obciążenia palców.');
@@ -6424,6 +6440,7 @@ function claudeSummary(days, today){
   if(lina) L.push('• Palce (plan na linę): maks. 3 intensywne dni na 7 (bouldering, sesja na ścianie, testy, prowadzenie, chwytotablica 10/5); sesja lekka na ścianie (pompa ≤2–3/10) się nie liczy, ale w jej dniu i nazajutrz bez tablicy. Ok. 48 h między intensywnymi dniami. Co najmniej jeden dzień w tygodniu całkiem wolny. Po 8 tygodniach zwisów 2 tygodnie przerwy od tablicy.');
   else L.push('• Palce: maks. 3 intensywne dni na 7 (wspinanie + chwytotablica B, C, C+ lub własna). Dwie intensywne dzień po dniu są zabronione; dzień po intensywnej najwyżej lekka tablica (protokół A lub D). Co najmniej 48 h między wspinaniem a intensywną tablicą. Tablica tylko na początku jednostki, na świeżych palcach.');
   L.push('• Intensywne dni dla palców w ostatnich 7 dniach: '+aiFingerWeek(today)+'.');
+  L.push('• Kostka: skręcenie do środka jesienią 2026 (naderwanie II st. więzadła piętowo-strzałkowego, przewlekle niewydolne więzadło skokowo-strzałkowe przednie), wygojona; w planach FBW i na linę stały blok stabilizacji 2–3 razy w tygodniu (równowaga, mięśnie strzałkowe, zejście ze stopnia z zatrzymaniem; bez skoków).');
   L.push('• Achilles (przebyte zapalenie ścięgna): z bulderów schodzę po chwytach, bez zeskoków; żadnych ćwiczeń z wyskokami; pistol squat bez przechodzenia wyżej; wspięcia na palce: '+calfLevelTxt()+' (drabinka od obunóż do jednonóż z deficytem; stopień wyżej tylko bez objawów ze strony ścięgna).');
   L.push('• Dipy: '+(SETTINGS.dipsDepth === '90' ? 'do kąta prostego' : 'stop na 100–110°')+'; nie w dobie po mocnym wspinaniu.');
   if(!lina) L.push('• Maks. 5 jednostek siłowych na 14 dni.');
