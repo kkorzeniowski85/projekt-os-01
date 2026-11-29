@@ -485,7 +485,7 @@
     </div>
     <div id="climbLimitBanner"></div>
     <div class="notes-box" style="margin-top:0;">
-      <b>Achilles:</b> z bulderów schodź po chwytach, <span class="warn">nie zeskakuj na materac</span> — zeskok to dla ścięgna największe ryzyko na ścianie.
+      <b>Achilles i kostka:</b> z bulderów schodzisz po chwytach. Jeśli musisz zeskoczyć — z niska, na obie stopy, na ugiętych kolanach, na środek materaca (z dala od krawędzi i łączeń). <span class="warn">Nigdy zeskok z wysokości.</span>
     </div>
     <div class="card" style="margin-top:14px;">
       <h2>Zapis sesji</h2>
@@ -615,7 +615,7 @@
         <select id="setProgram" onchange="saveProgram(this.value)">
           <option value="fbw">Plan FBW (siła + wspinanie)</option>
           <option value="lina">Plan na drogi z liną (wytrzymałość)</option>
-          <option value="kostka">Plan na czas urazu kostki (8 tygodni bez ściany)</option>
+          <option value="kostka">Plan na czas urazu kostki (8 tygodni bez ściany — na wypadek nawrotu)</option>
         </select>
       </div>
       <div id="kostkaSettings">
@@ -701,7 +701,7 @@
       <div class="meta" style="margin-top:8px;">Wibracje działają zawsze, także przy wyciszeniu. Na telefonie dźwięk zależy też od głośności multimediów.</div>
     </div>
     <div class="card">
-      <h2 style="margin-bottom:10px;">Dipy i Achilles</h2>
+      <h2 style="margin-bottom:10px;">Dipy, Achilles i kostka</h2>
       <div class="setting-row">
         <label>Głębokość dipów</label>
         <select id="setDips" onchange="saveSettings()">
@@ -773,7 +773,7 @@
 
 <script>
 'use strict';
-const APP_VERSION = '1.36.0';
+const APP_VERSION = '1.37.0';
 
 /* =========================================================================
    USTAWIENIA + STORAGE (localStorage, offline-first)
@@ -895,7 +895,7 @@ const GENERAL_WARMUP = {
   intro:'10 minut przed każdym treningiem, w podanej kolejności — od podniesienia tętna do aktywacji mięśni, które za chwilę będą pracować.',
   steps:[
     {label:'Podniesienie tętna — 5 min', seconds:300,
-     desc:'Rower, wioślarz albo szybki marsz. Bez skakanki — jest usunięta z planu ze względu na Achillesa. Koniec, gdy oddech wyraźnie przyspieszony, ale da się mówić pełnymi zdaniami; lekki pot na czole to właściwy moment.'},
+     desc:'Rower, wioślarz, szybki marsz albo — od 3. stopnia drabinki skoków i tylko w dni, w których jest blok skoków — skakanka przez najwyżej 2 min (nisko, lekko, na przodostopiu), resztę marszem. Koniec, gdy oddech wyraźnie przyspieszony, ale da się mówić pełnymi zdaniami; lekki pot na czole to właściwy moment.'},
     {label:'Krążenia barków + lekkie scapular pull-ups', reps:'2 × 10',
      desc:'Krążenia: ramiona proste, duże koła w tył, powoli. Scapular pull-ups tutaj bez wysiłku — tylko rozbudzenie łopatek (technika opisana przy ćwiczeniu wieczornym).'},
     {label:'Pike hold pod ścianą', seconds:20, sets:2,
@@ -919,7 +919,7 @@ const GUM_WARMUP = {
   intro:'8 minut. Wyłącznie ruch dynamiczny — <b>bez długiego rozciągania statycznego przed sesją</b>: rozciąganie trzymane 60 s i dłużej obniża siłę maksymalną w tym treningu. Statykę zostaw na wyciszenie po sesji.',
   steps:[
     {label:'Podniesienie tętna — 3 min', seconds:180,
-     desc:'Szybki marsz w miejscu z pracą ramion, wykroki chodzone, „bokser" (przenoszenie ciężaru z nogi na nogę). <b>Bez podskoków</b> ze względu na Twoje ścięgna Achillesa. Koniec, gdy oddech przyspieszony, ale mówisz pełnymi zdaniami.'},
+     desc:'Szybki marsz w miejscu z pracą ramion, wykroki chodzone, „bokser" (przenoszenie ciężaru z nogi na nogę); od 3. stopnia drabinki skoków i tylko w dni, w których jest blok skoków, możesz dołożyć najwyżej 1 min lekkich podskoków albo skakanki. Koniec, gdy oddech przyspieszony, ale mówisz pełnymi zdaniami.'},
     {label:'Nadgarstki i przedramiona', seconds:60,
      desc:'Krążenia nadgarstków w obie strony, zginanie i prostowanie, delikatne rozciąganie w podporze na czworakach (palce do kolan i od kolan). Obowiązkowe — cała sesja push i ab wheel obciąża nadgarstki.'},
     {label:'Obręcz barkowa z taśmą', reps:'2 × 10',
@@ -978,6 +978,28 @@ function calfExercise(){
       {t:'Najczęstsze błędy', h:'<ul><li>Skracanie fazy schodzenia w dół — „opadanie" zamiast opuszczania. Faza w dół to główna część bodźca — pełne 3 s.</li><li>Schodzenie piętą poniżej poziomu palców na stopniach bez deficytu — deficyt wchodzi dopiero na 5. stopniu drabinki.</li></ul>'},
     ]
   };
+}
+
+/* Skoki i lądowania — stała prewencja po skręceniu kostki i przygotowanie Achillesa; stopnie w LADDERS.E31. */
+function jumpExercise(){
+  return {
+    id:'E31', name:'Podskoki obunóż w miejscu', sets:4, repsRange:'10–15 skoków', rest:60, tempo:null,
+    cue:'Liczysz tylko skoki z dobrym lądowaniem: cicho, na przodostopiu, kolano nad stopą, stopa ustawiona prosto. Gdy lądowania robią się głośne albo kolano ucieka do środka, kończysz serię i wpisujesz tyle, ile było dobrych. Na jednej nodze: najpierw noga, która była skręcona, zaraz potem druga, dopiero wtedy przerwa — wpisujesz liczbę z tej nogi, której wyszło mniej dobrych skoków (stopień ustawia słabsza noga). Jeśli w rozgrzewce nie było wspięć na palce, przed pierwszą serią zrób 15–20 spokojnych wspięć obunóż (ich nie wpisujesz).',
+    warn:'Ból Achillesa albo kostki 3–5/10 w trakcie albo następnego ranka, albo Achilles rano sztywniejszy niż zwykle — zostajesz na stopniu, wyżej nie przechodzisz. Ból powyżej 5/10 albo obrzęk kostki — kończysz serię, a przed następną sesją schodzisz stopień niżej („⬇ Niżej" na pasku). Kostka, która „uciekła", albo ból lub obrzęk jeszcze następnego dnia — przerwa w skokach, aż objawy ustąpią, potem start stopień niżej.',
+    tech:[
+      {t:'Po co to w planie', h:'Skręcenie kostki zdarza się najczęściej przy lądowaniu — także po odpadnięciu z bulderu — a w pierwszym roku po urazie ryzyko ponownego skręcenia jest mniej więcej dwa razy wyższe. Skoki z zatrzymaniem i nauka lądowania poprawiają kontrolę kostki u osób po skręceniach (badania z randomizacją); razem z blokiem stabilizacji to stała ochrona przed nawrotem. Skoki przyzwyczajają też ścięgno Achillesa do sprężystej pracy, której od lat nie dostawało: przy podskoku ścięgno przenosi ok. pięciokrotność ciężaru ciała, przy skoku na jednej nodze w przód do ok. siedmiokrotności, przy wspięciu na palce od jedno- do trzykrotności. Dlatego stopnie są małe, a o przejściu wyżej decydują objawy, nie kalendarz.'},
+      {t:'Stopnie — kiedy wyżej, kiedy niżej', h:'Osiem stopni: podskoki obunóż → przez linię → zeskok ze stopnia → skok na jednej nodze z zatrzymaniem → podskoki na jednej nodze → przez linię na jednej nodze → skok w dal na jednej nodze → potrójny skok. Po <b>dwóch sesjach z rzędu</b> z górnym zakresem we wszystkich seriach (bez RPE 9–10) aplikacja sama zaproponuje stopień wyżej — przy dwóch sesjach w tygodniu to mniej więcej tydzień na stopień. Przechodzisz tylko, jeśli po obu sesjach Achilles i kostka były spokojne (warunki są w propozycji, a co robić przy objawach — w opisie ćwiczenia). Skoki na jednej nodze aplikacja proponuje dopiero, gdy wspięcia na palce robisz na jednej nodze (stopień 3 drabinki wspięć), skok w dal i potrójny — gdy wspięcia na jednej nodze idą z plecakiem (stopień 4). Więzadło po skręceniu goi się co najmniej 6 tygodni do 3 miesięcy, a luz w stawie u części osób utrzymuje się nawet do roku — także wtedy, gdy nic nie boli. Dlatego pierwszą sesję na nowym stopniu na jednej nodze robisz na ok. trzy czwarte możliwości.'},
+      {t:'Lądowanie', h:'<ol><li>Cicho — głośne lądowanie znaczy, że skok był za wysoki albo za daleki na dzisiejszą kontrolę.</li><li>Najpierw przodostopie, przy lądowaniu z zatrzymaniem zaraz potem cała stopa, bez uderzenia piętą (przy podskokach w miejscu pięty prawie nie dotykają podłogi); kolano ugięte.</li><li>Kolano nad drugim–trzecim palcem — nie ucieka do środka; biodra lekko cofnięte, tułów nad stopą.</li><li>Stopa ląduje prosto, nie na zewnętrznej krawędzi — w tym ustawieniu kostka się skręca.</li></ol>'},
+      {t:'Kiedy, gdzie i ile', h:'Dwa razy w tygodniu, zawsze na początku sesji: po rozgrzewce i stabilizacji kostki, przed tablicą i ćwiczeniami siłowymi — na zmęczonych nogach lądowanie się psuje. Nigdy dzień po dniu: po dużym obciążeniu ścięgno przez pierwsze 1–1,5 doby więcej traci, niż odbudowuje; jeśli wczoraj zapisałeś skoki, dziś aplikacja ich nie pokaże. Równa, twarda i nieśliska podłoga, buty sportowe — nie materac, trawa ani gruba mata. Linia to pasek taśmy na podłodze; do skoku w dal na jednej nodze zostaw ok. 3 m wolnego miejsca, do potrójnego ok. 6 m (korytarz, sala, równy teren na zewnątrz). Skoki na jednej nodze obok ściany albo drabinki, żeby w razie utraty równowagi od razu się złapać. Liczba serii i skoków przy stopniu to cała porcja — więcej nie dokładasz; w tygodniu odciążeniowym połowa serii. Dzień po bulderingu z wieloma odpadnięciami albo dynamicznymi ruchami: jeśli kostka albo Achilles to czują, zrób stopień niżej albo pomiń skoki.'},
+      {t:'Orteza i taping', h:'Skoki i stabilizację robisz bez ortezy. Przez pierwsze 6–12 miesięcy po skręceniu orteza albo taping to najlepiej udokumentowana ochrona przed nawrotem przy sporcie z lądowaniami i nagłymi zmianami kierunku (badania dotyczą głównie gier z piłką). U Ciebie to przede wszystkim bouldering: rozgrzewka i lądowania na materac — do buta wspinaczkowego zwykle mieści się tylko taping. To samo dotyczy nierównego terenu (podejścia pod skały, bieganie w terenie). Jeśli kostka ucieka przy zwykłym chodzeniu albo powtarzalnie mimo ćwiczeń — to powód do konsultacji ortopedycznej.'},
+    ]
+  };
+}
+const JUMP_BLOCK_NAME = 'Kostka: skoki i lądowania (ok. 5–8 min)';
+/* Osobny krótki blok zaraz po stabilizacji, przed tablicą i siłą; liczony osobno (jak stabilizacja), poza limitem 5 ćwiczeń. */
+function jumpBlock(deload){
+  const ex = prepEx(jumpExercise());
+  return {id:'block_skoki', name:JUMP_BLOCK_NAME, kind:'exercises', items: deload ? applyDeload([ex]) : [ex]};
 }
 
 function dipsExercise(){
@@ -1162,7 +1184,7 @@ const LADDERS = {
     {name:'Archer z dużym skosem (typewriter)', sets:4, repsRange:'3–5 powt. na stronę', rest:210,
      how:'Większy skos niż w wersji podstawowej, a w górnej pozycji przejeżdżasz z boku na bok, zanim opuścisz się w dół.'},
   ]},
-  E3: { def:2, steps:[
+  E3: { def:2, gate:{who:'Achillesie i kostce', ai:'Achillesa i kostki', html:'<b>Achilles i kostka:</b> przechodzisz tylko, jeśli następnego dnia po tych sesjach nie bolały ani ścięgno, ani kostka, a poranna sztywność Achillesa nie była dłuższa niż zwykle.'}, steps:[
     {name:'Przysiad jednonóż do podwyższenia', sets:5, repsRange:'5–8 powt. na nogę', rest:150,
      how:'Siadasz kontrolowanie na szczebel drabinki albo skrzynkę i wstajesz z niej na jednej nodze. Im wyższe podwyższenie, tym łatwiej — obniżasz je stopniowo, aż dojdziesz do pełnego zakresu.'},
     {name:'Pistol bez deficytu', sets:5, repsRange:'3–5 powt. na nogę', rest:180,
@@ -1171,6 +1193,8 @@ const LADDERS = {
      how:'Wersja z Twojego planu. Stopa robocza na dolnym szczeblu drabinki, dzięki czemu noga wolna może swobodnie zejść niżej.'},
     {name:'Pistol z deficytu + pauza 2 s', sets:5, repsRange:'3–5 powt. na nogę', rest:180,
      how:'Jak wersja z planu, ale w najniższej pozycji zatrzymujesz się na <b>2 sekundy</b> zamiast jednej. Wydłużona pauza usuwa resztki sprężystości ścięgien — całą pracę wykonują mięśnie.'},
+    {name:'Pistol z deficytu z plecakiem', sets:5, repsRange:'3–5 powt. na nogę', rest:180,
+     how:'Jak wersja z planu (stopa na dolnym szczeblu, tempo 4-1-X), z plecakiem — zaczynasz od 5 kg. Plecak ciasno przy plecach, żeby nie ściągał w tył. Obciążenie dokładasz po 2–5 kg, gdy 5 × 5 na nogę wychodzi z zapasem. Pięta cały czas na podłożu, kolano nad stopą — ciężar nie może zmieniać toru ruchu. Jeśli Twoja tendinopatia była przyczepowa i na dole albo następnego dnia czujesz przyczep — zostajesz bez plecaka.'},
   ]},
   E4: { def:0, steps:[
     {name:'Front lever — tuck', sets:5, holdRange:[5,8], rest:180,
@@ -1242,7 +1266,9 @@ const LADDERS = {
   ]},
   /* Wspięcia na palce (Achilles): start od wersji bezpiecznej, stopień wyżej po dwóch
      sesjach na górze zakresu — przechodzisz tylko bez objawów ze strony ścięgna. */
-  E10: { def:0, progressive:true, steps:[
+  E10: { def:0, progressive:true,
+    gate:{who:'ścięgnie', ai:'ścięgna', html:'<b>Achilles:</b> przechodzisz tylko, jeśli ścięgno jest bez objawów — bez porannej sztywności, bez bólu przy ucisku i bez bólu następnego dnia po treningu. Jeśli którykolwiek jest — zostań na tym stopniu albo zejdź niżej.'},
+    steps:[
     {name:'Wspięcia na palce obunóż', sets:4, repsRange:'10–15 powt.', rest:120,
      how:'Wersja bezpieczna — start. Płasko, bez obciążenia, tempo 3-1-3; pięta nie schodzi poniżej poziomu palców.'},
     {name:'Wspięcia obunóż z obciążeniem', sets:4, repsRange:'10–12 powt.', rest:120,
@@ -1257,6 +1283,30 @@ const LADDERS = {
      how:'Wersja z planu na drogi z liną: 3 s w górę z dociskiem palucha, 3 s w dół poniżej poziomu stopnia, pełny zakres.'},
     {name:'Wspięcia jednonóż z deficytem i obciążeniem', sets:3, repsRange:'8–10 powt. na nogę', rest:180,
      how:'Jak wyżej, z plecakiem 5–10 kg. Obciążenie zwiększasz o 2–5 kg, gdy 3 × 10 wychodzi z zapasem.'},
+  ]},
+  /* Skoki i lądowania (kostka po skręceniu, Achilles): start od podskoków obunóż; wyżej po dwóch
+     sesjach na górze zakresu — tylko bez objawów. Stopnie na jednej nodze dopiero przy odpowiednim
+     stopniu wspięć (pole needs: stopień drabinki E10 — sprawdza aplikacja). */
+  E31: { def:0, progressive:true,
+    gate:{who:'Achillesie i kostce', ai:'Achillesa i kostki',
+      html:'<b>Achilles i kostka:</b> przechodzisz tylko, jeśli po obu sesjach było spokojnie — ból Achillesa i kostki najwyżej 2/10 w trakcie i następnego ranka, poranna sztywność Achillesa nie dłuższa niż zwykle, ścięgno nie boli przy ucisku, kostka bez obrzęku i ani razu nie „uciekła", lądowania pewne, bez obawy. Jeśli coś z tego było — zostań na tym stopniu.'},
+    steps:[
+    {name:'Podskoki obunóż w miejscu', sets:4, repsRange:'10–15 skoków', rest:60,
+     how:'Start. Niskie, rytmiczne podskoki z samych kostek, 3–5 cm nad podłogą: kolana lekko ugięte i prawie nieruchome, pięty prawie nie dotykają podłogi. Lądujesz cicho na przodostopiu, stopy na szerokość bioder, kolana nad stopami. Jeden kontakt z podłogą to jeden skok.'},
+    {name:'Podskoki obunóż przez linię', sets:4, repsRange:'10–15 skoków', rest:60,
+     how:'Stopy razem, przeskakujesz linię z taśmy tam i z powrotem, nisko i szybko. Serie 1 i 3 — przód–tył, serie 2 i 4 — na boki. Każdy przeskok to jeden skok. Cicho, na przodostopiu; przy skokach w bok kolana nie uciekają do środka.'},
+    {name:'Zeskok ze stopnia na obie nogi z zatrzymaniem', sets:3, repsRange:'4–6 zeskoków', rest:60,
+     how:'Stopień albo skrzynka 20–30 cm. Robisz krok w przód ze stopnia, bez wybicia w górę, i lądujesz na obu stopach naraz: cicho, najpierw przodostopie, potem cała stopa, kolana ugięte nad stopami, biodra w tył. Zatrzymujesz się na 3 s bez dodatkowego kroku. Tak wygląda dobry zeskok z niskiego bulderu.'},
+    {name:'Skok na jednej nodze z zatrzymaniem', sets:4, repsRange:'4–5 skoków na nogę', rest:60, needs:{id:'E10', lvl:2},
+     how:'Pierwszy stopień na jednej nodze. Krótki skok, ok. 30 cm, z jednej nogi na tę samą i zatrzymanie na 3 s: kolano nad stopą, stopa prosto, biodra równo, bez podparcia. Kierunek zmieniasz co serię: 1 — w przód, 2 — w bok do środka (w stronę drugiej nogi), 3 — w bok na zewnątrz, 4 — po skosie w przód. Lądowanie po skoku w bok na zewnątrz najmocniej uczy kostkę bronić się przed skręceniem i jest najtrudniejsze — dlatego idzie po skoku do środka. Skok bez utrzymanego lądowania nie liczy się do serii.'},
+    {name:'Podskoki na jednej nodze w miejscu', sets:3, repsRange:'8–10 skoków na nogę', rest:90, needs:{id:'E10', lvl:2},
+     how:'Jak podskoki z 1. stopnia, ale na jednej nodze: nisko, rytmicznie, cicho, kolano nad stopą, stopa nie przewraca się na zewnętrzną krawędź. Palce dłoni przy ścianie tylko na wypadek utraty równowagi. Dla Achillesa to wyraźnie więcej niż skoki obunóż — jedna noga dźwiga cały ciężar.'},
+    {name:'Podskoki na jednej nodze przez linię', sets:4, repsRange:'8–10 skoków na nogę', rest:90, needs:{id:'E10', lvl:2},
+     how:'Seria bez zatrzymania, na jednej nodze. Serie 1 i 3 — przez linię przód–tył, serie 2 i 4 — na boki. Nisko i szybko, ale każdy kontakt pewny; gdy lądowania robią się głośne albo stopa zaczyna lądować na zewnętrznej krawędzi, kończysz serię.'},
+    {name:'Skok w dal na jednej nodze z zatrzymaniem', sets:3, repsRange:'3–4 skoki na nogę', rest:120, needs:{id:'E10', lvl:3},
+     how:'Z jednej nogi na tę samą, w przód, i zatrzymanie na 3 s bez dodatkowego kroku i bez podparcia: kolano nad stopą, biodra cofnięte jak do przysiadu. W pierwszych sesjach na ok. trzy czwarte możliwości; dalej dopiero wtedy, gdy każde lądowanie jest ciche i stabilne. Liczą się tylko skoki z utrzymanym lądowaniem.'},
+    {name:'Potrójny skok na jednej nodze', sets:3, repsRange:'2–3 potrójne skoki na nogę', rest:120, needs:{id:'E10', lvl:3},
+     how:'Trzy skoki w dal z rzędu na tej samej nodze, bez zatrzymania między nimi; po trzecim utrzymane lądowanie 3 s. Pierwsze dwa kontakty krótkie i sprężyste, kolano cały czas nad stopą. Pierwsza sesja na ok. trzy czwarte możliwości. Potrzebujesz ok. 6 m wolnej, równej podłogi; jeśli masz mniej, skaczesz krócej — liczy się utrzymane lądowanie, nie odległość. Ostatni stopień — zostajesz na nim na stałe, 2 razy w tygodniu, jako ochrona kostki i Achillesa.'},
   ]},
 };
 // Wspięcia w programie z gumami: te same stopnie i wspólny stopień z planem głównym.
@@ -1288,6 +1338,19 @@ function clearLevel(id){
   const l = getLevels(); delete l[levelKey(id)]; store.set('levels', l);
   clearOverride(id);
 }
+function jumpLevelTxt(){
+  const L = LADDERS.E31, i = Math.min(Math.max(0, getLevel('E31', L.def)), L.steps.length - 1);
+  return `stopień ${i + 1} z ${L.steps.length} — „${L.steps[i].name}"`;
+}
+/* Warunek stopnia z innej drabinki (skoki na jednej nodze ← wspięcia); null = spełniony albo brak. */
+function stepNeeds(st){
+  const n = st && st.needs;
+  return n && getLevel(n.id, LADDERS[n.id].def) < n.lvl ? n : null;
+}
+function needsTxt(n){
+  const L = LADDERS[n.id], have = Math.min(Math.max(0, getLevel(n.id, L.def)), L.steps.length - 1);
+  return `„${L.steps[n.lvl].name}" (stopień ${n.lvl + 1} z ${L.steps.length} drabinki wspięć; teraz: stopień ${have + 1})`;
+}
 
 /* Podmienia ćwiczenie na wybrany wariant drabinki (przed nadpisaniami). */
 function applyLevel(ex){
@@ -1301,6 +1364,10 @@ function applyLevel(ex){
   if(s.rest != null) next.rest = s.rest;
   if(s.repsRange) next.repsRange = s.repsRange;
   if(s.holdRange) next.holdRange = s.holdRange;
+  const nn = stepNeeds(L.steps[idx + 1]), ln = stepNeeds(s);   // skoki: warunek wspięć dla następnego i obecnego stopnia
+  delete next.nextNeeds; delete next.levelNeeds;
+  if(nn) next.nextNeeds = nn;
+  if(ln) next.levelNeeds = ln;
   return next;
 }
 /* Pełne przygotowanie pozycji: wariant drabinki → ręczne nadpisania liczb. */
@@ -1316,12 +1383,15 @@ function prepEx(ex){ return applyExerciseOverride(applyLevel(ex)); }
      w każdej serii i żadnej serii z RPE 9–10 (zapas min. dwóch powtórzeń);
    - „niżej": w dwóch ostatnich ocenionych sesjach seria poniżej dolnego
      zakresu albo RPE 10 jeszcze przed ostatnią serią;
-   - palce (tablica nie ma drabinki) i pistol (Achilles) nigdy nie dostają
-     propozycji „wyżej" — tam podnosisz poziom wyłącznie świadomie sam.
+   - palce (tablica nie ma drabinki) nie dostają propozycji „wyżej" — tam
+     podnosisz poziom wyłącznie świadomie sam; pistol, wspięcia i skoki
+     dostają ją z warunkiem: przechodzisz tylko bez objawów (pole gate
+     w LADDERS), a skoki na jednej nodze dopiero przy odpowiednim stopniu
+     wspięć (pole needs, aplikacja wpisuje ex.nextNeeds).
    Zapisy sprzed wersji 1.22.0 nie mają poziomu ani zakresu, więc aplikacja
    ich nie ocenia (nie wie, na jakim wariancie powstały).
    ========================================================================= */
-const PROGRESS_NO_UP = new Set(['E3']);   // pistol obciąża ścięgno Achillesa
+const PROGRESS_NO_UP = new Set();   // od 1.37.0 puste — pistol, wspięcia i skoki mają warunek objawów (pole gate w LADDERS)
 
 /* „8–12 powt." → [8,12]; „5 powt." → [5,5]; tekst bez liczb → null. */
 function parseRange(txt){
@@ -1381,7 +1451,7 @@ function progressionProposal(ex, entries, dismissed){
   if(judged.length < 2) return null;
   const [last, prev] = judged;
   let dir = null;
-  if(last.v === 'gora' && prev.v === 'gora' && ex.levelIdx < ex.levelMax && !PROGRESS_NO_UP.has(ex.id)) dir = 'up';
+  if(last.v === 'gora' && prev.v === 'gora' && ex.levelIdx < ex.levelMax && !PROGRESS_NO_UP.has(ex.id) && !ex.nextNeeds) dir = 'up';
   else if(last.v === 'za_trudno' && prev.v === 'za_trudno' && ex.levelIdx > 0) dir = 'down';
   if(!dir) return null;
   const d = dismissed && dismissed[ex.id];
@@ -1546,7 +1616,7 @@ const YT_QUERIES = {
   hangboard_D:'submaximal hangs hangboard daily low intensity',
   E2:'archer pull up tutorial', E3:'pistol squat tutorial progression', E4:'front lever progression tutorial',
   E5:'nordic curl no partner setup', E6:'pike push up form tutorial', E7:'archer push up feet elevated tutorial',
-  E8:'parallel bar dips shoulder safe form', E9:'ab wheel rollout knees form', E10:'slow heavy calf raise achilles tendon',
+  E8:'parallel bar dips shoulder safe form', E9:'ab wheel rollout knees form', E10:'slow heavy calf raise achilles tendon', E31:'single leg hop and stick landing ankle',
   E11:'scapular pull up tutorial', E12:'forearm pronation supination hammer rotation exercise',
   E13:'back extension roman chair proper form', E14:'paused pull up top hold', E15:'bulgarian split squat form',
   E16:'single leg glute bridge form', E17:'chest to wall handstand hold', E18:'pseudo planche push up tutorial',
@@ -1560,7 +1630,7 @@ const YT_QUERIES = {
   G10:'single leg calf raise slow tempo', G11:'wall sit isometric squat push', G12:'hollow body hold tutorial',
   G13:'single arm band row form', G14:'seated band row pause', G15:'band pull apart face pull',
   G16:'band lat pullover low anchor', G17:'prone y t w raises form', G18:'self resisted bicep curl isometric',
-  G19:'low impact hiit no jumping intervals',
+  G19:'bodyweight hiit intervals 20 seconds',
 };
 
 const YT_DIFFS = {
@@ -1575,10 +1645,11 @@ const YT_DIFFS = {
   E27:'Na filmach często pełna głębokość — Ty masz stop na 100–110°.',
   E13:'Prostujesz tylko do linii ciała — na filmach często pokazują przeprost.',
   E10:'Trzymaj wolne tempo z aplikacji (protokół ścięgna Achillesa), nie tempo z filmu.',
+  E31:'Na filmach często skaczą wyżej i dalej — u Ciebie wysokość, liczba skoków i kolejność stopni jak w aplikacji; lądowanie ciche, kolano nad stopą.',
   E21:'Trzymaj wolne tempo z aplikacji (protokół ścięgna Achillesa), nie tempo z filmu.',
   G10:'Trzymaj wolne tempo z aplikacji (protokół ścięgna Achillesa), nie tempo z filmu.',
   E19:'Bez bujania — wersje z rozpędem na filmach to inne ćwiczenie.',
-  G19:'Twoja wersja jest bezuderzeniowa (Achilles) — pomiń warianty z wyskokami.',
+  G19:'Warianty ze skokami (skakanka, pajacyki, burpee) wybierasz od 3. stopnia drabinki skoków; czas i liczba serii jak w aplikacji.',
 };
 
 /* Artykuły i poradniki ze zdjęciami/schematami — strony internetowe zamiast
@@ -1747,7 +1818,7 @@ function renderVideos(){
   const groups = [
     {title:'Chwytotablica', ids:['hangboard','hangboard_B','hangboard_C','hangboard_Cbud','hangboard_D'],
      names:{hangboard:HANGBOARD_PROTOCOLS.A.name, hangboard_B:HANGBOARD_PROTOCOLS.B.name, hangboard_C:HANGBOARD_PROTOCOLS.C.name, hangboard_Cbud:HANGBOARD_PROTOCOLS.CP.name, hangboard_D:HANGBOARD_PROTOCOLS.D.name}},
-    {title:'Plan FBW — ćwiczenia', ids:['E2','E3','E4','E5','E6','E7','E8','E9','E10','E11','E12','E13']},
+    {title:'Plan FBW — ćwiczenia', ids:['E2','E3','E4','E5','E6','E7','E8','E9','E10','E31','E11','E12','E13']},
     {title:'Moduły B i C', ids:['E14','E15','E16','E17','E18','E19','E20','E21','E22','E23','E24','E25','E26','E27','E28','E29','E30']},
     {title:'Program gumowy', ids:['G01','G02','G03','G04','G05','G06','G07','G08','G09','G10','G11','G12','G13','G14','G15','G16','G17','G18','G19']},
   ];
@@ -1776,17 +1847,18 @@ function resetLevelUI(id){
 }
 function levelBarHTML(ex){
   if(ex.levelIdx == null) return '';
-  const L = LADDERS[ex.id], prog = !!L.progressive;
+  const L = LADDERS[ex.id], prog = !!L.progressive, e10 = L === LADDERS.E10;   // E10 i G10 — ta sama drabinka
   const atMin = ex.levelIdx <= 0, atMax = ex.levelIdx >= ex.levelMax;
   const onPlan = ex.levelIdx === ex.levelDef;
   const planName = L.steps[ex.levelDef].name;
-  const note = onPlan
-    ? (prog ? 'Stopień startowy — wersja bezpieczna.' : 'Wariant z Twojego planu.')
-    : (prog ? `Start: „${planName}".` : `Plan: poziom ${ex.levelDef+1} — „${planName}".`)
-      + ` <span class="lnk" onclick="resetLevelUI('${ex.id}')">${prog ? 'Wróć do wersji bezpiecznej' : 'Wróć do planu'}</span>`;
+  const note = (onPlan
+    ? (prog ? (e10 ? 'Stopień startowy — wersja bezpieczna.' : 'Stopień 1 — najłatwiejszy.') : 'Wariant z Twojego planu.')
+    : (prog ? (e10 ? `Start: „${planName}".` : `Stopień 1: „${planName}".`) : `Plan: poziom ${ex.levelDef+1} — „${planName}".`)
+      + ` <span class="lnk" onclick="resetLevelUI('${ex.id}')">${prog ? (e10 ? 'Wróć do wersji bezpiecznej' : 'Wróć do stopnia 1') : 'Wróć do planu'}</span>`)
+    + (ex.nextNeeds ? `<br>Następny stopień — gdy wspięcia na palce dojdą do wersji ${needsTxt(ex.nextNeeds)}. Wcześniej aplikacja nie zaproponuje przejścia na ten stopień.` : '');
   const when = prog
-    ? 'Wyżej — po dwóch kolejnych sesjach z górnym zakresem we wszystkich seriach, przy ścięgnie bez objawów (propozycja pojawi się sama, jeśli wpisujesz powtórzenia przy seriach). Niżej — od razu przy objawach, bez czekania na dwie sesje.'
-    : 'Wyżej — gdy w dwóch kolejnych sesjach robisz górny zakres powtórzeń we wszystkich seriach i czujesz zapas. Niżej — gdy nie domykasz dolnego zakresu albo technika się sypie. Aplikacja sama podpowie zmianę, jeśli przy seriach wpisujesz liczbę powtórzeń' + (ex.holdBased ? ' (tu: sekund)' : '') + '; wyniki zostają w tej samej pozycji, więc historia jest ciągła.';
+    ? `Wyżej — po dwóch kolejnych sesjach z górnym zakresem we wszystkich seriach, przy ${L.gate ? L.gate.who : 'ścięgnie'} bez objawów (propozycja pojawi się sama, jeśli wpisujesz powtórzenia przy seriach). Niżej — od razu przy objawach, bez czekania na dwie sesje.`
+    : 'Wyżej — gdy w dwóch kolejnych sesjach robisz górny zakres powtórzeń we wszystkich seriach i czujesz zapas. Niżej — gdy nie domykasz dolnego zakresu albo technika się sypie. Aplikacja sama podpowie zmianę, jeśli przy seriach wpisujesz liczbę powtórzeń' + (ex.holdBased ? ' (tu: sekund)' : '') + '; wyniki zostają w tej samej pozycji, więc historia jest ciągła.' + (L.gate ? ` Wyżej tylko przy ${L.gate.who} bez objawów.` : '');
   return `<div class="card lvl-card">
     <div class="lvl-row">
       <b>${prog ? 'Stopień' : 'Poziom'} <span class="tabnum">${ex.levelIdx+1} / ${ex.levelMax+1}</span></b>
@@ -1810,7 +1882,8 @@ function fmtDayLong(iso){
 function proposalHTML(ex){
   const p = progressionProposal(ex, allEntries(), store.get('progressDismissed', {}));
   if(!p) return '';
-  const target = LADDERS[ex.id].steps[ex.levelIdx + (p.dir === 'up' ? 1 : -1)];
+  const L = LADDERS[ex.id];
+  const target = L.steps[ex.levelIdx + (p.dir === 'up' ? 1 : -1)];
   const kiedy = fmtDayLong(p.dates[0]) + ' i ' + fmtDayLong(p.dates[1]);
   let tytul, tekst;
   if(p.dir === 'up'){
@@ -1819,9 +1892,8 @@ function proposalHTML(ex){
       + (p.noRpe ? '.' : ' i żadna seria nie miała RPE 9–10, czyli zostawał zapas.')
       + ` Następny wariant: <b>${target.name}</b>.`
       + (p.noRpe ? '<br><br>W tych sesjach nie było wpisanego RPE. Zanim przejdziesz, oceń sam, czy w ostatnich seriach zostawały co najmniej dwa powtórzenia zapasu.' : '')
-      + (LADDERS[ex.id].progressive
-        ? '<br><br><b>Achilles:</b> przechodzisz tylko, jeśli ścięgno jest bez objawów — bez porannej sztywności, bez bólu przy ucisku i bez bólu następnego dnia po treningu. Jeśli którykolwiek jest — zostań na tym stopniu albo zejdź niżej.'
-        : (ex.levelIdx + 1 > ex.levelDef ? '<br><br><b>To wariant trudniejszy niż w Twoim planie.</b> Plan go nie wymaga — przechodzisz tylko przy pewnej technice.' : ''));
+      + (!L.progressive && ex.levelIdx + 1 > ex.levelDef ? '<br><br><b>To wariant trudniejszy niż w Twoim planie.</b> Plan go nie wymaga — przechodzisz tylko przy pewnej technice.' : '')
+      + (L.gate ? '<br><br>' + L.gate.html : '');
   } else {
     tytul = '📉 Propozycja: stopień niżej';
     tekst = `W dwóch ostatnich sesjach na tym poziomie (${kiedy}) przynajmniej jedna seria nie domknęła dolnego zakresu albo któraś seria przed ostatnią była już na granicy (RPE 10). Łatwiejszy wariant: <b>${target.name}</b>.`
@@ -1857,6 +1929,11 @@ function levelAwareCue(ex){
       + `<span class="badge strength" style="margin-bottom:8px;display:inline-block;">Stopień ${ex.levelIdx+1} z ${ex.levelMax+1}</span><br>`
       + ex.levelHow + (ex.cue ? '<br><br>' + ex.cue : '')
       + (ex.warn ? `<br><br><span class="warn"><b>Uważaj:</b> ${ex.warn}</span>` : '')
+      + (ex.levelNeeds ? (() => {
+          const L = LADDERS[ex.id]; let back = ex.levelIdx;
+          while(back > 0 && stepNeeds(L.steps[back])) back--;
+          return `<br><br><span class="warn"><b>Za wcześnie na ten stopień?</b> Zakłada wspięcia na palce w wersji ${needsTxt(ex.levelNeeds)}. Jeśli ich jeszcze nie robisz bez objawów, wróć do stopnia ${back + 1} („${L.steps[back].name}"): <span class="lnk" onclick="changeLevel('${ex.id}',${back - ex.levelIdx})">przejdź na stopień ${back + 1}</span>. Jeśli już je robisz, przestaw stopień wspięć przyciskiem „Wyżej" przy wspięciach.</span>`;
+        })() : '')
       + `</div>`;
   }
   if(ex.levelIdx == null || ex.levelIdx === ex.levelDef) return cueBlock(ex);
@@ -1880,18 +1957,19 @@ function customHangboard(cfg, name){
   };
 }
 
-/* Kostka po skręceniu (jesień 2026, przewlekle niewydolne więzadło skokowo-strzałkowe przednie):
-   stała stabilizacja przed treningiem siłowym, 2–3 razy w tygodniu. Bez skoków — zasada Achillesa. */
+/* Kostka po skręceniu (jesień 2026, przewlekle niewydolne więzadło skokowo-strzałkowe przednie), wygojona:
+   stała prewencja przed treningiem siłowym, 2–3 razy w tygodniu — równowaga i mięśnie strzałkowe.
+   Skoki i lądowania są osobnym blokiem z drabinką (E31, block_skoki), zaraz po tym. */
 const ANKLE_STALE = {
   id:'kostka_stale', kind:'warmup', crumb:'KOSTKA', doneLabel:'Oznacz jako zrobione',
   name:'Kostka: stabilizacja (stały element, ok. 8 min)',
-  intro:'Po skręceniu kostki — na stałe, przed treningiem siłowym. Ćwiczenia równowagi i mięśni strzałkowych to jeden z najlepiej sprawdzonych sposobów, żeby kostka nie skręciła się ponownie. Bez ortezy, przy ścianie albo krześle; zaczynasz od nogi po urazie. Bez skoków (Achilles).',
+  intro:'Na stałe, przed treningiem siłowym. Ćwiczenia równowagi i mięśni strzałkowych to jeden z najlepiej sprawdzonych sposobów, żeby kostka nie skręciła się ponownie — zmniejszają to ryzyko mniej więcej o jedną trzecią. Przy ścianie albo krześle; zaczynasz od nogi, która była skręcona. W dni ze skokami są one zaraz po tym bloku.',
   steps:[
     {label:'Stanie na jednej nodze na poduszce — 3 × 30 s na nogę', seconds:30, sets:6, desc:'Z zadaniem: oczy zamknięte, obracanie głowy albo rzut piłką o ścianę. Gdy jest łatwo — na desce balansowej.'},
     {label:'Sięganie wolną stopą w 3 kierunkach (litera Y) — 2 × 4 na kierunek', reps:'2 × 4 na nogę', desc:'Stoisz na jednej nodze, drugą sięgasz: do przodu, w tył po skosie do środka, w tył po skosie na zewnątrz. Lekko dotykasz podłogi i wracasz, kolano nad stopą.'},
     {label:'Guma: stopa na zewnątrz — 2 × 15 na nogę', reps:'2 × 15', desc:'Siedząc, guma wokół przodostopia. Szybko wypchnij stopę na zewnątrz, wracaj przez 3 s. To mięśnie, które chronią przed skręceniem do środka.'},
     {label:'Chodzenie bokiem z gumą nad kolanami — 2 × 10 m', reps:'2 × 10 m w każdą stronę', desc:'Lekki przysiad, stopy równolegle, kolana nie uciekają do środka.'},
-    {label:'Zejście ze stopnia na jedną nogę z zatrzymaniem — 2 × 5 na nogę', reps:'2 × 5 na nogę', desc:'Niski stopień (ok. 20 cm). Schodzisz w przód na jedną nogę — bez skoku — i zatrzymujesz się na 2 s: kolano nad stopą, stopa nie wykręca się. Uczy lądowania przy schodzeniu z bulderów.'},
+    {label:'Zejście ze stopnia na jedną nogę z zatrzymaniem — 2 × 5 na nogę', reps:'2 × 5 na nogę', desc:'Niski stopień (ok. 20 cm). Robisz krok w przód na jedną nogę — krok, nie skok — i zatrzymujesz się na 2 s: kolano nad stopą, stopa się nie wykręca. To podstawa lądowania: przy schodzeniu z bulderów i w skokach.'},
   ]
 };
 function buildWeek(){
@@ -1902,9 +1980,9 @@ function buildWeek(){
     tech:[
       {t:'Ustawienie', h:'Przysiad na jednej nodze. Stopa robocza stoi na dolnym szczeblu drabinki — dzięki temu noga wolna może swobodnie zejść niżej (to jest ten „deficyt"). Palce jednej ręki opierasz o drabinkę <b>wyłącznie dla równowagi</b> — jeśli łapiesz się mocno i podciągasz, to już nie jest pistol.'},
       {t:'Wykonanie', h:'<ol><li>Noga wolna wyprostowana w przód, uniesiona.</li><li><b>4 sekundy</b> kontrolowanego schodzenia. Kolano prowadzone nad linią stopy — nie zapada się do środka.</li><li><b>1 sekunda pauzy</b> w najniższej pozycji, bez „odbicia" ze ścięgien.</li><li>Wyjście w górę dynamicznie, ale bez utraty kontroli. „X" w zapisie tempa nie znaczy „szarpnij" — znaczy „nie zwalniaj celowo".</li></ol>'},
-      {t:'Pięta — ważne przy Twoim Achillesie', h:'<b>Pięta zostaje na podłożu przez cały ruch.</b> Głęboki przysiad na jednej nodze wymaga dużego zgięcia stawu skokowego — jeśli pięta się odrywa, ogranicz głębokość zamiast kompensować.'},
+      {t:'Pięta i ruchomość stawu skokowego', h:'<b>Pięta zostaje na podłożu przez cały ruch.</b> Docelowo schodzisz do pełnej głębokości. Jeśli pięta się odrywa, na razie schodzisz tyle, ile kontrolujesz z piętą na podłożu, a ruchomość budujesz ćwiczeniem „kolano do ściany" i przysiadem kozackim (są w Timerach i w dniu domowym B planu na linę). Zgięcie grzbietowe w kostce po skręceniu wyrównujesz do drugiej nogi, a końca zakresu nie dociskasz na siłę. Jeśli Twoja tendinopatia była przyczepowa (przy kości piętowej) i na dole albo następnego dnia czujesz przyczep — schodzisz płycej (pistol bez deficytu albo do podwyższenia), a plecaka nie dokładasz, dopóki na dole nie jest spokojnie.'},
       {t:'Najczęstsze błędy', h:'<ul><li>Kolano ucieka do środka w dolnej fazie.</li><li>Zaokrąglenie odcinka lędźwiowego na dole — zatrzymuj się tuż nad tym punktem.</li><li>Ręka na drabince niepostrzeżenie przejmuje 20–30% ciężaru.</li></ul>'},
-      {t:'Za trudne / za łatwe?', h:'Regresja: przysiad jednonóż do podwyższenia (skrócony zakres) → pistol bez deficytu → pistol z deficytu. Progresja z obciążeniem wejdzie dopiero od 5. tygodnia.'},
+      {t:'Za trudne / za łatwe?', h:'Łatwiej: przysiad jednonóż do podwyższenia → pistol bez deficytu. Trudniej: pistol z deficytu → z pauzą 2 s → z plecakiem (od 5 kg, dokładasz po 2–5 kg). Po dwóch sesjach na górze zakresu aplikacja sama zaproponuje stopień wyżej.'},
     ]
   };
   const EX_NORDIC = {
@@ -2130,7 +2208,7 @@ function buildWeek(){
     tech:[
       {t:'Ustawienie', h:'Stojąc na jednej nodze (kolano miękkie), ręce swobodnie przed sobą. Możesz opuszkami palców dotykać szczebla dla równowagi — bez podpierania się.'},
       {t:'Wykonanie', h:'<ol><li>Pochylaj tułów w przód <b>3 sekundy</b>, unosząc tylną nogę — tułów i noga tworzą jedną linię, biodra pozostają równo (kolce biodrowe „patrzą" w podłogę).</li><li>Zejdź do momentu wyraźnego napięcia z tyłu uda, pauza 1 s.</li><li>Wróć pracą pośladka i tylnej strony uda.</li></ol>'},
-      {t:'Po co to w planie', h:'Zawias biodrowy — wzorzec, który uzupełnia nordic (kolano) i mostek (wyprost). Do tego trening czucia głębokiego stawu skokowego — bezpośrednio istotny dla Twojego Achillesa.'},
+      {t:'Po co to w planie', h:'Zawias biodrowy — wzorzec, który uzupełnia nordic (kolano) i mostek (wyprost). Do tego trening czucia głębokiego stawu skokowego — chroni przed ponownym skręceniem kostki i jest ważny dla Twojego Achillesa.'},
       {t:'Najczęstsze błędy', h:'<ul><li>Otwieranie biodra (rotacja miednicy) przy schodzeniu.</li><li>Zaokrąglanie pleców.</li><li>Zamiana zawiasu na przysiad (kolano zgina się za mocno).</li></ul>'},
     ]
   };
@@ -2265,9 +2343,9 @@ function buildWeek(){
     id:'G07', name:'Pistol squat (progresja)', sets:4, repsRange:'3–5 powt. na nogę', rest:210,
     tempo:{label:'3-1-X', phases:[{l:'W dół',s:3},{l:'Pauza',s:1},{l:'W górę (X)',s:0}]},
     cue:'Przysiad na jednej nodze — główna siła nóg bez grama obciążenia. 3 s w dół, 1 s pauzy, dynamicznie w górę. Pięta na podłożu.',
-    warn:'Pięta musi zostać na podłodze przez cały ruch. Jeśli się odrywa — ogranicz głębokość, nie kompensuj.',
+    warn:'Pięta zostaje na podłodze przez cały ruch. Jeśli się odrywa — na razie schodzisz tyle, ile kontrolujesz, a ruchomość kostki budujesz osobno (kolano do ściany); celem jest pełny zakres. Jeśli Twoja tendinopatia była przyczepowa i na dole czujesz przyczep — schodzisz płycej.',
     tech:[
-      {t:'Wybór wariantu', h:'Zacznij od <b>przysiadu na jednej nodze do siedziska</b> (krzesło, kanapa) i wstawania z niego. Potem: niższe siedzisko → pistol bez deficytu, pełny zakres, płasko → pistol z pauzą 2 s → pistol z taśmą dającą dodatkowy opór. Wybierz wariant, w którym 5 powtórzeń to granica.'},
+      {t:'Wybór wariantu', h:'Zacznij od <b>przysiadu na jednej nodze do siedziska</b> (krzesło, kanapa) i wstawania z niego. Potem: niższe siedzisko → pistol bez deficytu, pełny zakres, płasko → pistol z pauzą 2 s → pistol z deficytu (stopa na stopniu schodów) → pistol z taśmą dającą dodatkowy opór. Wybierz wariant, w którym 5 powtórzeń to granica.'},
       {t:'Wykonanie', h:'<ol><li>Noga wolna wyprostowana w przód, uniesiona.</li><li><b>3 sekundy</b> kontrolowanego schodzenia, kolano nad linią stopy — nie zapada się do środka.</li><li><b>1 sekunda pauzy</b> na dole, bez odbicia ze ścięgien.</li><li>Wyjście jak najszybciej (nawet jeśli realnie idzie wolno).</li></ol>'},
       {t:'Bez drabinki — jak trzymać równowagę', h:'Możesz opierać opuszki palców jednej ręki o ścianę albo o framugę <b>wyłącznie dla równowagi</b>. Jeśli łapiesz się mocno i podciągasz — to już nie jest pistol i ćwiczenie traci sens.'},
       {t:'Najczęstsze błędy', h:'<ul><li>Koślawienie kolana w dolnej fazie.</li><li>Zaokrąglenie lędźwi na samym dole — zatrzymaj się nad tym punktem.</li><li>Ręka na ścianie niepostrzeżenie przejmuje część ciężaru.</li></ul>'},
@@ -2371,9 +2449,9 @@ function buildWeek(){
   const G19 = {
     id:'G19', name:'Kondycja: interwały 6 × 20 s', sets:6, repsRange:'20 s pracy / 40 s przerwy', rest:40, tempo:null,
     cue:'Krótko i intensywnie. Zawsze PO części siłowej albo w osobnym dniu — nigdy przed.',
-    warn:'Wersja domyślna jest bezuderzeniowa ze względu na Twoje ścięgna Achillesa: bez burpee, bez pajacyków, bez skakanki. Jeśli kiedyś je wprowadzisz, to tylko przy dwóch tygodniach bez zwiększonej sztywności porannej.',
+    warn:'Możesz wybrać wersję ze skokami (skakanka, pajacyki, przysiady z wyskokiem, burpee) albo bez skoków. Ze skokami — dopiero od 3. stopnia drabinki skoków, czyli gdy skoki obunóż masz już opanowane, i nie dzień po bloku skoków. Jeśli rano Achilles jest sztywniejszy niż zwykle albo kostka boli lub puchnie następnego dnia — wracasz do wersji bez skoków.',
     tech:[
-      {t:'Co robić w te 20 sekund (bezuderzeniowo)', h:'Wybierz jedno i trzymaj się go w całej sesji: <b>szybkie wykroki chodzone w miejscu</b>, <b>przysiady w tempie</b> (bez wyskoku), <b>mountain climbers</b>, <b>szybkie wiosłowanie z taśmą</b>, rower stacjonarny albo wioślarz, jeśli masz dostęp. Intensywność: ostatnie 5 sekund mają być ciężkie.'},
+      {t:'Co robić w te 20 sekund', h:'Wybierz jedno i trzymaj się go w całej sesji. <b>Bez skoków:</b> szybkie wykroki chodzone w miejscu, przysiady w tempie, mountain climbers, szybkie wiosłowanie z taśmą, rower stacjonarny albo wioślarz, jeśli masz dostęp. <b>Ze skokami</b> (od 3. stopnia drabinki skoków): skakanka, pajacyki, przysiady z wyskokiem, burpee. Intensywność: ostatnie 5 sekund mają być ciężkie.'},
       {t:'Dlaczego po sile, nie przed', h:'Trening wytrzymałościowy przed siłowym obniża jakość serii siłowych i osłabia adaptacje siłowe (zjawisko interferencji). Interferencja rośnie z <b>częstotliwością i długością</b> pracy wytrzymałościowej, dlatego tu masz 6 minut pracy netto, a nie 40 minut. Bieganie interferuje mocniej niż rower.'},
       {t:'Kiedy to pominąć', h:'Jeśli w tym tygodniu wspinasz się dwa razy albo masz zaplanowane inne obciążenie tlenowe — odpuść ten blok. Kondycja jest tu dodatkiem, nie celem programu.'},
     ]
@@ -2383,7 +2461,7 @@ function buildWeek(){
     A: { key:'gumA', type:'strength', title:'Gumy A — Push + core',
       blocks:[GUM_WARMUP, {id:'block_main', name:'Część główna', kind:'exercises', items:[G01,G02,G03,G04,G05,G06].map(prepEx)}, COOLDOWN] },
     B: { key:'gumB', type:'strength', title:'Gumy B — Nogi + core',
-      blocks:[GUM_WARMUP, ANKLE_STALE, {id:'block_main', name:'Część główna', kind:'exercises', items:[G07,G08,G09,G10,G11,G12].map(prepEx)}, COOLDOWN] },
+      blocks:[GUM_WARMUP, ANKLE_STALE, jumpBlock(), {id:'block_main', name:'Część główna', kind:'exercises', items:[G07,G08,G09,G10,G11,G12].map(prepEx)}, COOLDOWN] },
     C: { key:'gumC', type:'strength', title:'Gumy C — Pull + kondycja',
       blocks:[GUM_WARMUP, {id:'block_main', name:'Część główna', kind:'exercises', items:[G13,G14,G15,G16,G17,G18,G19].map(prepEx)}, COOLDOWN] },
   };
@@ -2409,7 +2487,7 @@ function buildWeek(){
      (dowolna liczba, bez zmieniania całej jednostki). */
   EXERCISE_CATALOG = [
     EX_ARCHER_PULL, EX_PISTOL, EX_FRONTLEVER, EX_NORDIC, EX_PIKE,
-    EX_ARCHER_PUSH, dipsExercise(), EX_ABWHEEL, calfExercise(),
+    EX_ARCHER_PUSH, dipsExercise(), EX_ABWHEEL, calfExercise(), jumpExercise(),
     EX_SCAP, EX_EXT, EX_BACK_EXT,
     EX_PAUSE_PULL, EX_BULGARIAN, EX_HIPTHRUST, EX_WALL_HS, EX_PSEUDO_PLANCHE,
     EX_LEGRAISE, EX_PALLOF, EX_SOLEUS, EX_BANDPULL,
@@ -2422,6 +2500,7 @@ function buildWeek(){
     blocks:[
       GENERAL_WARMUP,
       ANKLE_STALE,
+      { id:'block_skoki', name:JUMP_BLOCK_NAME, kind:'exercises', items:[jumpExercise()] },
       { id:'block_main', name:'Ćwiczenia główne', kind:'exercises', items:[
         {...EX_PISTOL, cue: EX_PISTOL.cue + ' Dziś seria 1 = pomiar: maks. powtórzeń na każdą nogę, bez deficytu.'},
         EX_NORDIC,
@@ -2438,6 +2517,7 @@ function buildWeek(){
     blocks:[
       GENERAL_WARMUP,
       ANKLE_STALE,
+      { id:'block_skoki', name:JUMP_BLOCK_NAME, kind:'exercises', items:[jumpExercise()] },
       FINGER_WARMUP,
       {...getProtocol('A'),
         name:'Chwytotablica — Protokół A (wytrzymałość siłowa: baza)',
@@ -2625,6 +2705,7 @@ function moduleDay(pos, slot, label){
   const sel = rotSession(mod.items, MODULE_ROT[letter], Math.floor(q / 3));
   const items = pos.deload ? applyDeload(sel.items) : sel.items;
   const blocks = [GENERAL_WARMUP, ANKLE_STALE];
+  if(slot !== 'wed2') blocks.push(jumpBlock(pos.deload));   // skoki 2 razy w tygodniu: czw (tydz. 1), pon i pt (tydz. 2)
   if(hb) blocks.push(FINGER_WARMUP, hb);
   blocks.push({id:'block_main', name:mod.title, kind:'exercises', items, rotInfo:sel.info});
   blocks.push(COOLDOWN);
@@ -2642,7 +2723,8 @@ function scheduleFor(iso){
   if(kostkaOn()){ const kd = kostkaDayFor(iso); kd.label = label; return kd; }
   const pos = planPos(iso);
   let day;
-  if(pos.weekInCycle === 1){
+  if(pos.beforeStart) day = {key:'rest', label, type:'rest', title:'Przed startem planu FBW'};
+  else if(pos.weekInCycle === 1){
     if(dow === 1)      day = {...WEEK.find(w=>w.key==='mon'), label};
     else if(dow === 4){
       day = moduleDay(pos, 'thu', label);   // moduł z kolejki (A→B→C przez cykle)
@@ -2651,7 +2733,7 @@ function scheduleFor(iso){
         const measure = { id:'measure_pullups', name:'Pomiar: maks. podciągnięć', kind:'measure',
           cue:'Jednorazowy test przed ćwiczeniem ciągnącym.',
           tech:[{t:'Jak wykonać test', h:'Nachwyt na szerokość barków, pełny zakres, tempo spokojne, bez kiwania nogami. Ciągniesz do <b>odmowy technicznej</b> — kończysz przy pierwszym kiwnięciu albo niepełnym powtórzeniu. Po teście pierwsze ćwiczenie ciągnące zrób w <b>4 seriach zamiast 5</b>.'}]};
-        const mainIdx = day.blocks.findIndex(b=>b.kind==='exercises');
+        const mainIdx = day.blocks.findIndex(b=>b.id==='block_main');
         day.blocks = [...day.blocks.slice(0, mainIdx), measure, ...day.blocks.slice(mainIdx)];
       }
     }
@@ -3284,6 +3366,17 @@ function dayFromKey(key, label, iso){
   return {key:'ovr_rest', label, type:'rest', title:'Odpoczynek (pauza)'};
 }
 
+/* Skoki nie dzień po dniu: wczoraj zapisane skoki → dziś blok skoków wypada (chyba że dziś już są zapisane). */
+function jumpsLogged(iso){ const l = (loadEntry(iso).exercises || {}).E31; return !!(l && Array.isArray(l.sets) && l.sets.length); }
+function dropJumpsAfterJumps(day, iso){
+  if(!day || !Array.isArray(day.blocks) || !day.blocks.some(b => b.id === 'block_skoki')) return day;
+  if(jumpsLogged(iso) || !jumpsLogged(addDaysISO(iso, -1))) return day;
+  return {...day, blocks: day.blocks.filter(b => b.id !== 'block_skoki'), jumpsDropped:true,
+    droppedJumpBlock: day.blocks.find(b => b.id === 'block_skoki')};
+}
+function jumpsDroppedHTML(d){
+  return d.jumpsDropped ? '<div class="notes-box" style="margin-top:0;">Skoki dziś wypadają — były wczoraj. Między sesjami skoków jest co najmniej dzień przerwy, żeby ścięgno Achillesa zdążyło się odbudować.</div>' : '';
+}
 function resolveDay(iso){
   const planned = scheduleFor(iso);
   const entry = loadEntry(iso);
@@ -3300,12 +3393,13 @@ function resolveDay(iso){
     if(day.skipped) day.title = 'Nie zrobione: ' + planned.title;
     overridden = true;
   }
+  day = dropJumpsAfterJumps(day, iso);
 
   // druga jednostka tego samego dnia (np. wspinanie + blok siłowy)
   const extras = [];
   if(entry.dayExtra && day.type !== 'rest'){
     const cand = dayFromKey(entry.dayExtra, planned.label, iso);
-    if(cand.type !== 'rest' && cand.type !== day.type) extras.push(cand);
+    if(cand.type !== 'rest' && cand.type !== day.type) extras.push(dropJumpsAfterJumps(cand, iso));
   }
   return {day, planned, overridden, extras, extraExercises: entry.extraExercises || []};
 }
@@ -3607,7 +3701,7 @@ function openQuickLog(){
   }
   units.forEach(u => {
     const blocks = (u.blocks || []);
-    if(!blocks.length) return;
+    if(!blocks.length && !u.droppedJumpBlock) return;
     html += `<div class="block-title"><div class="idx">${dayIcon(u)}</div><h3>${u.title}</h3></div>`;
     blocks.forEach(b => {
       const list = b.kind === 'exercises' ? b.items.map(it => ({kind:'exercise', id:it.id, name:it.name, data:it})) : [{kind:b.kind, id:b.id, name:b.name, data:b}];
@@ -3638,6 +3732,17 @@ function openQuickLog(){
           ${extra}
         </div>`;
       });
+    });
+    // skoki wypadły, bo dzień wcześniej były skoki — do zaznaczenia, jeśli mimo to były (domyślnie nie)
+    if(u.droppedJumpBlock) u.droppedJumpBlock.items.forEach(itd => {
+      if(seen.has(itd.id)) return;
+      seen.add(itd.id);
+      QL_ITEMS.push({kind:'exercise', id:itd.id, name:itd.name, data:itd, done:false});
+      html += `<div class="ql-item">
+          <label class="ql-row"><input type="checkbox" id="ql_${itd.id}">
+            <span class="ql-name">${itd.name}<span class="ql-sub">wypadły, bo dzień wcześniej były skoki — zaznacz, jeśli mimo to skakałeś</span></span></label>
+          <input type="text" inputmode="numeric" id="ql_reps_${itd.id}" class="ql-reps" placeholder="powtórzenia w seriach, np. 10 10 8 (opcjonalnie)">
+        </div>`;
     });
   });
   html += `<button class="btn btn-primary" style="margin-top:16px;" onclick="saveQuickLog()">Zapisz trening</button>
@@ -3741,6 +3846,9 @@ function extraExercisesHTML(units, entry){
   const visible = extras.filter(id=>!inPlan.has(id));
 
   let html = '';
+  const jumpsY = jumpsLogged(addDaysISO(state.selectedDate, -1)) && !jumpsLogged(state.selectedDate);
+  if(extras.indexOf('E31') !== -1 && !inPlan.has('E31') && jumpsY)
+    html += bannerHTML('warn', '⚠️', 'Skoki dzień po skokach', 'Wczoraj były skoki. Między sesjami skoków jest co najmniej dzień przerwy, żeby ścięgno Achillesa zdążyło się odbudować — dziś je odpuść.');
 
   // Dipy dołożone w dzień wspinania albo dobę po nim → to samo twarde
   // ostrzeżenie, które dostaje druga jednostka (nie tylko tekst w pickerze).
@@ -3788,7 +3896,7 @@ function extraExercisesHTML(units, entry){
   EXERCISE_CATALOG.forEach(ex=>{
     const planned = inPlan.has(ex.id);
     if(extras.indexOf(ex.id) !== -1 && !planned) return; // już widoczne jako dodatek
-    opts += `<button class="btn btn-secondary" style="margin-bottom:8px;text-align:left;" ${planned?'disabled':''} onclick="addExtraExercise('${ex.id}')">➕ ${ex.name}${planned?' — jest już w planie dnia':''}</button>`;
+    opts += `<button class="btn btn-secondary" style="margin-bottom:8px;text-align:left;" ${planned?'disabled':''} onclick="addExtraExercise('${ex.id}')">➕ ${ex.name}${planned?' — jest już w planie dnia':''}${(ex.id === 'E31' && jumpsY && !planned) ? ' — wczoraj były skoki' : ''}</button>`;
   });
   // Panel pamięta, czy był rozwinięty — dokładanie kilku ćwiczeń pod rząd
   // nie wymaga otwierania go za każdym razem od nowa.
@@ -4298,7 +4406,7 @@ function linaBoulderBlocks(tech){
     {id:'lb_main', kind:'guided', climbKind:'boulder', pumpLog:false,
      name:'Część główna: buldery blisko limitu (30–40 min)',
      sub:'4–5 bulderów × 3–4 próby · pełne 3 min przerwy',
-     intro:'Siła i moc: 4–5 bulderów blisko Twojego limitu, na każdy 3–4 próby, między próbami <b>pełne 3 minuty</b> — siłę buduje się na świeżych przedramionach, nie na pompie. Kończysz wcześniej, gdy jakość ruchu wyraźnie spada albo dwie kolejne próby są gorsze od poprzednich. Timer poniżej to zwykła 3-minutowa przerwa — włączasz go po próbie, jeśli chcesz.<br><br><b>Achilles:</b> schodzisz po chwytach; jeśli musisz zeskoczyć — tylko z niska, na obie stopy, na ugiętych kolanach. Nigdy zeskok z wysokości.<br><b>Palce:</b> na małych krawędziach unikaj pełnego zamkniętego crimpu — half-crimp albo chwyt otwarty.<br><br><i>To propozycja trenerska — dokument mówi tylko „siła i moc + technika nóg", bez szczegółów sesji.</i>',
+     intro:'Siła i moc: 4–5 bulderów blisko Twojego limitu, na każdy 3–4 próby, między próbami <b>pełne 3 minuty</b> — siłę buduje się na świeżych przedramionach, nie na pompie. Kończysz wcześniej, gdy jakość ruchu wyraźnie spada albo dwie kolejne próby są gorsze od poprzednich. Timer poniżej to zwykła 3-minutowa przerwa — włączasz go po próbie, jeśli chcesz.<br><br><b>Achilles i kostka:</b> schodzisz po chwytach; jeśli musisz zeskoczyć — tylko z niska, na obie stopy, na ugiętych kolanach, na środek materaca. Nigdy zeskok z wysokości.<br><b>Palce:</b> na małych krawędziach unikaj pełnego zamkniętego crimpu — half-crimp albo chwyt otwarty.<br><br><i>To propozycja trenerska — dokument mówi tylko „siła i moc + technika nóg", bez szczegółów sesji.</i>',
      phases},
     cool];
 }
@@ -4310,7 +4418,7 @@ const LINA_LEAD = {
     {label:'Rozgrzewka 12–15 min jak w sesji głównej', reps:'12–15 min', desc:'Taśma, obwody bardzo łatwo, jedno spokojne wejście.'},
     {label:'Kontrola partnerska przed każdą drogą', reps:'każda droga', desc:'Węzeł, przyrząd, uprząż — sprawdzacie siebie nawzajem.'},
     {label:'2–3 drogi 4c–5B na prowadzeniu', reps:'2–3 drogi', desc:'Przed wejściem zaplanuj wpinki i odpoczynki. Każda wpinka z wysokości klatki do pasa, na wydechu. Przerwa ok. 5 min — zwykle wypada sama, gdy wspina się partner.'},
-    {label:'Odpadanie stopniowane: 3–5 lotów', reps:'3–5 lotów', desc:'Najpierw z ekspresem na wysokości pasa, potem kolan, potem stóp. Tylko teren pionowy albo przewieszony bez półek, po wpięciu kilku pierwszych ekspresów, z doświadczonym asekurującym. Przez cały lot wydech. Kontakt ze ścianą przyjmujesz stopami na ugiętych kolanach, miękko — oszczędzasz Achillesa.'},
+    {label:'Odpadanie stopniowane: 3–5 lotów', reps:'3–5 lotów', desc:'Najpierw z ekspresem na wysokości pasa, potem kolan, potem stóp. Tylko teren pionowy albo przewieszony bez półek, po wpięciu kilku pierwszych ekspresów, z doświadczonym asekurującym. Przez cały lot wydech. Kontakt ze ścianą przyjmujesz stopami na ugiętych kolanach, miękko — oszczędzasz Achillesa i kostkę.'},
     {label:'1–2 próby trudniejszej drogi', reps:'1–2', desc:'W tygodniu 4: 5B+ albo 5C. W tygodniu 8: 6A.'},
     {label:'Partner zapisuje, gdzie milkniesz albo sztywniejesz', reps:'—', desc:'Przy których wpinkach zamilkłeś albo zesztywniałeś — tam ćwiczysz wpinkę na wydechu.'},
     {label:'Schłodzenie', seconds:300, desc:'Bardzo łatwo, wolny oddech, rozciąganie przedramion.'},
@@ -4406,7 +4514,7 @@ const LINA_HIPS = {
 const LINA_ANKLE_HIPS = {
   ...LINA_HIPS, id:'lina_hips_b', name:'Kostki i biodra (kolano do ściany, 90/90, kozacki)',
   steps:[
-    {label:'Kolano do ściany — 10 na stronę', reps:'10 na stronę', desc:'Stopa przed ścianą, pięta na podłodze, kolano dotyka ściany; odsuń stopę tak daleko, żeby było to na granicy. Mobilność stawu skokowego — dla stóp na wysokich stopniach i dla Achillesa.'},
+    {label:'Kolano do ściany — 10 na stronę', reps:'10 na stronę', desc:'Stopa przed ścianą, pięta na podłodze, kolano dotyka ściany; odsuń stopę tak daleko, żeby było to na granicy. Mobilność stawu skokowego — dla stóp na wysokich stopniach, dla Achillesa i do pełnego zakresu w pistolu.'},
     ...LINA_HIPS.steps,
   ]
 };
@@ -4425,7 +4533,7 @@ function linaHomeA(iso){
   const all = [lx('E3', {sets:3}), lx('E6', {sets:3}), linaEx('L02'), linaEx('L01'),
     lx('E9', {sets:3, repsRange:'8 powt.'}), lx('E12', {sets:2, repsRange:'20 powt.'})].filter(Boolean);
   const sel = rotSession(all, {core:['E3','E6','L02','E9'], rot:['L01','E12']}, weekNo(iso || todayISO()));
-  return [GUM_WARMUP, ANKLE_STALE,
+  return [GUM_WARMUP, ANKLE_STALE, jumpBlock(),
     {id:'block_main', name:'Przysiad jednonóż, antagoniści, core', kind:'exercises', items:sel.items, rotInfo:sel.info},
     LINA_HIPS, LINA_BREATH];
 }
@@ -4445,7 +4553,7 @@ function linaHomeB(iso){
   const calf = applyLevel(calfExercise());   // poziom z drabinki wspięć, w planie na linę maks. 3 serie
   items.push(lx('E14', {sets:3}), linaEx('L03'), linaEx('L04'), applyExerciseOverride({...calf, sets:Math.min(calf.sets, 3)}));
   const sel = rotSession(items.filter(Boolean), {core:['E15','E8','E14','E10'], rot:['L03','L04']}, weekNo(iso));
-  return {noDips, blocks:[GUM_WARMUP, ANKLE_STALE,
+  return {noDips, blocks:[GUM_WARMUP, ANKLE_STALE, jumpBlock(),
     {id:'block_main', name:'Noga, pchanie, podciąganie, łokcie, stopy', kind:'exercises', items:sel.items, rotInfo:sel.info},
     LINA_ANKLE_HIPS, LINA_BREATH]};
 }
@@ -4493,11 +4601,11 @@ function linaMakeDay(slot, iso, st){
     case 'boulderTech': return C('Ściana: bouldering techniczny (lekko)', '🪨', 'lekka', linaBoulderBlocks(true),
       'Dziś tylko technika i łatwa objętość — intensywne buldery nie mieszczą się w zasadach palców w tym tygodniu.');
     case 'homeA': return S('Dom A: antagoniści, przysiad jednonóż, core', '🏠', linaHomeA(iso),
-      'Ok. 40 min. Bez palców. Pistol prowadzisz na swoim poziomie (Achilles: pięta cały czas na podłożu).');
+      'Ok. 45 min. Bez palców. Pistol prowadzisz na swoim poziomie — po dwóch sesjach na górze zakresu aplikacja zaproponuje stopień wyżej.');
     case 'homeB': {
       const hb = linaHomeB(iso);
       return S('Dom B: noga, pchanie, łokcie, stopy', '🏠', hb.blocks,
-        'Ok. 40 min. Bez obciążania palców poza podciąganiem na drążku (utrzymanie, nie priorytet).'
+        'Ok. 45 min. Bez obciążania palców poza podciąganiem na drążku (utrzymanie, nie priorytet).'
         + (hb.noDips ? ' <b>Dipy dziś wypadają</b> — dzień wcześniej było mocne wspinanie (zasada: nie w dobie po mocnym wspinaniu).' : ''));
     }
     case 'homeBmob': return S('Dom B — tylko mobilność i oddech', '🧘', [LINA_ANKLE_HIPS, LINA_BREATH],
@@ -4638,7 +4746,7 @@ function linaClimbDayHTML(dayObj, entry){
   let html = limitsBannerHTML(checkFingerLimits('climb', null, dayObj.climbKind));
   if(state.selectedDate <= todayISO()) html += climbCounterHTML(entry, dayObj.climbKind);
   if(dayObj.note) html += `<div class="notes-box" style="margin-top:0;">${dayObj.note}</div>`;
-  html += `<div class="notes-box"><b>Achilles:</b> z bulderów schodzisz po chwytach — <span class="warn">nigdy zeskok z wysokości</span>. Zjazd na automacie kończysz miękko, na ugiętych kolanach.</div>`;
+  html += `<div class="notes-box"><b>Achilles i kostka:</b> z bulderów schodzisz po chwytach — <span class="warn">nigdy zeskok z wysokości</span>. Zjazd na automacie kończysz miękko, na ugiętych kolanach.</div>`;
   html += blocksListHTML(dayObj.blocks, entry);
   html += `<div style="margin-top:14px;"><button class="btn btn-primary" onclick="openClimb('${dayObj.climbKind}')">Zapis sesji: liczby, pompa, rodzaj</button></div>`;
   if(entry.climb) html += `<div class="meta" style="margin-top:10px;text-align:center;">✓ Sesja zapisana: ${climbSummaryTxt(entry.climb)}</div>`;
@@ -4786,19 +4894,44 @@ function saveLinaTest(id){
 }
 
 /* ---------- Ustawienia ---------- */
-function saveProgram(v){
-  store.set('program', (v === 'lina' || v === 'kostka') ? v : 'fbw');
-  // plan na czas urazu: tydzień 1 to bieżący tydzień
-  if(v === 'kostka' && !store.get('kostkaStart', null)) store.set('kostkaStart', mondayOf(todayISO()));
-  if(v === 'lina' && !store.get('linaStart', null)){
-    // pon–śr: tydzień 0 (testy) jeszcze w tym tygodniu; czw–nd: od najbliższego poniedziałku
-    const dow = new Date(todayISO()+'T00:00:00').getDay();
-    const mon = mondayOf(todayISO());
-    store.set('linaStart', (dow >= 1 && dow <= 3) ? mon : addDaysISO(mon, 7));
+/* Start nowego planu: pon–śr — ten tydzień, czw–nd — najbliższy poniedziałek. */
+function nextPlanStart(){
+  const dow = new Date(todayISO()+'T00:00:00').getDay(), mon = mondayOf(todayISO());
+  return (dow >= 1 && dow <= 3) ? mon : addDaysISO(mon, 7);
+}
+function saveProgram(v, zBanera){
+  const prev = store.get('program', 'fbw');
+  v = (v === 'lina' || v === 'kostka') ? v : 'fbw';
+  // W Ustawieniach zmiana, która zaczyna plan od nowa, wymaga potwierdzenia (baner w planie kostki już o tym mówi).
+  if(!zBanera && v !== prev && (prev === 'kostka' || (v === 'kostka' && store.get('kostkaStart', null)))){
+    const nazwa = p => p === 'lina' ? 'Plan na linę' : 'Plan FBW';
+    const msg = prev === 'kostka'
+      ? 'Koniec planu kostki: ' + nazwa(v) + ' zacznie się od nowa ' + fmtDayLong(nextPlanStart()) + (v === 'lina' ? ' (tydzień z testami).' : ' (początek cyklu).') + ' Zmienić plan?'
+      : 'Plan na czas urazu kostki zacznie się od nowa: tydzień 1 od ' + fmtDayLong(mondayOf(todayISO())) + ', trening stopy od etapu 1. Zmienić plan?';
+    if(!confirm(msg)){ const sel = document.getElementById('setProgram'); if(sel) sel.value = prev; return; }
   }
+  store.set('program', v);
+  if(v === 'kostka' && prev !== 'kostka'){
+    // pierwszy raz albo nawrót: tydzień 1 to bieżący tydzień, stopa od etapu 1, skoki od nowa
+    store.set('kostkaStart', mondayOf(todayISO())); store.set('kostkaEtap', 1); store.remove('kostkaKoniec');
+    clearLevel('E31');
+  }
+  if(prev === 'kostka' && v !== 'kostka'){
+    // koniec planu kostki: plan na linę od tygodnia 0 (testy), FBW od początku cyklu; skoki od etapu stopy
+    store.set(v === 'lina' ? 'linaStart' : 'cycleStart', nextPlanStart());
+    jumpStartFromKostka();
+    store.set('kostkaKoniec', todayISO());
+  } else if(v === 'lina' && !store.get('linaStart', null)) store.set('linaStart', nextPlanStart());
   vibrate(25);
   loadSettingsForm();
 }
+/* Po planie kostki, przed kryteriami etapu 5: buldery blisko limitu jeszcze nie. */
+function boulderReturnNote(lina){
+  if(kostkaEtap() >= 6) return ' Z bulderów nadal schodzisz po chwytach; zeskok tylko z niska, na obie stopy, na środek materaca.';
+  return ' Kryteria powrotu do bulderingu z etapu 5 (skoki na chorej nodze min. 85–90% zdrowej, wspięcia na jednej nodze min. 90% zdrowej, bez bólu i obrzęku po treningu) jeszcze przed Tobą. '
+    + (lina ? 'Do tego czasu w dniu bulderingu wybierz w „Zmień, dołóż albo usuń jednostkę" <b>Ściana: sesja lekka (technika)</b> albo wspinaj się tylko na niskich, łatwych bulderach — bez prób blisko limitu, z których możesz odpaść.' : 'Do tego czasu tylko niskie, łatwe buldery.');
+}
+function kostkaWroc(v){ saveProgram(v, true); renderAll(); }
 function saveLinaStart(val){
   if(!val) return;
   store.set('linaStart', mondayOf(val));
@@ -4831,6 +4964,27 @@ function kostkaWeek(iso){
   return d < 0 ? 0 : Math.floor(d / 7) + 1;
 }
 function kostkaEtap(){ const e = Number(store.get('kostkaEtap', 1)); return (e >= 1 && e <= 6) ? e : 1; }
+/* Pierwszy stopień skoków po planie kostki: z etapu stopy (etap 4 miał podskoki obunóż i skok z zatrzymaniem,
+   etap 5 — seryjne skoki na jednej nodze), ale nie wyżej, niż pozwalają wspięcia. */
+function jumpStartIdx(){
+  const L = LADDERS.E31, e = kostkaEtap();
+  let i = e >= 6 ? 4 : e === 5 ? 3 : e === 4 ? 1 : 0;
+  while(i > 0 && stepNeeds(L.steps[i])) i--;
+  return i;
+}
+/* Tylko raz — gdy skoki nie mają jeszcze stopnia. Wywoływane wyłącznie przy wyjściu z planu kostki. */
+function jumpStartFromKostka(){
+  if(getLevels().E31 != null) return;
+  const i = jumpStartIdx();
+  if(i > 0) setLevel('E31', i);
+}
+function jumpStartNote(){
+  const L = LADDERS.E31, fresh = getLevels().E31 == null, i = fresh ? jumpStartIdx() : Math.min(Math.max(0, getLevel('E31', 0)), L.steps.length - 1);
+  let t = ` Skoki zaczynasz od stopnia ${i + 1} z ${L.steps.length} („${L.steps[i].name}")`
+    + (fresh && kostkaEtap() >= 4 ? ` — w planie kostki doszedłeś do etapu ${kostkaEtap()}, więc ${i === 1 ? 'pomijasz stopień 1' : `pomijasz stopnie 1–${i}`}.` : '.');
+  if(kostkaEtap() >= 4 && getLevel('E10', LADDERS.E10.def) < 2) t += ' Wspięcia na palce masz w aplikacji jeszcze obunóż; jeśli w planie kostki robiłeś już wspięcia na jednej nodze, przestaw je wyżej przy ćwiczeniu — od nich zależą skoki na jednej nodze.';
+  return t;
+}
 /* Ostatni pomiar siły palców. Wpisujesz masę ciała i najniższy odczyt wagi przy ciągnięciu
    lewą i prawą ręką; siła ręki = masa − odczyt. Starszy zapis (obie ręce naraz) też działa. */
 function kostkaMax(){
@@ -5188,7 +5342,7 @@ function kostkaTodayHTML(iso){
     'Do tego dnia nic nie jest zaplanowane. Datę startu zmienisz w Ustawieniach → Program treningowy.');
   const wk = kostkaWk(iso);
   const tydz = KOSTKA_SLOTS.map((s, i) => `• ${LINA_DOW_SHORT[i]} — ${KOSTKA_SLOT_TITLE[s]}`).join('<br>');
-  let body = (w <= 8 ? wk.note : '<b>8 tygodni za Tobą.</b> Po powrocie na ścianę: odstaw zwisy z przerwami i ciągnięcie wytrzymałościowe, zostaw 1 krótką sesję siłową palców w tygodniu, dużo łatwego wspinania (ruch, praca nóg). Plan zmienisz w Ustawieniach → Program treningowy.')
+  let body = (w <= 8 ? wk.note : '<b>8 tygodni za Tobą.</b> Po powrocie na ścianę: odstaw zwisy z przerwami i ciągnięcie wytrzymałościowe, zostaw 1 krótką sesję siłową palców w tygodniu, dużo łatwego wspinania (ruch, praca nóg). Plan zmienisz w banerze niżej albo w Ustawieniach → Program treningowy.')
     + '<br><br><b>Orteza:</b> ' + kostkaOrteza(w)
     + '<br><br><b>Tydzień:</b><br>' + tydz
     + '<br><br>Trening stopy codziennie; część siłowa stopy we wtorek, czwartek, piątek i sobotę.';
@@ -5202,7 +5356,29 @@ function kostkaTodayHTML(iso){
     `Zwykle ${E.kiedy}. O przejściu decydują kryteria, nie kalendarz — przy lżejszym urazie etapy mogą być krótsze.`
     + (E.next ? `<br><br><b>Przejście do etapu ${e + 1}:</b> ${E.next}` : '<br><br>Ostatni etap — potem podtrzymanie 2–3 razy w tygodniu przez kilka miesięcy.')
     + '<br><br><b>Cofnij o etap</b>, gdy ból następnego dnia jest wyższy o 2 punkty albo pojawia się obrzęk.' + btns);
+  if(w >= 5) html += bannerHTML('info', '✅', 'Kostka bez objawów? Wracasz do normalnego planu',
+    'Plan zacznie się od nowa ' + fmtDayLong(nextPlanStart()) + ': <b>plan na linę</b> od tygodnia z testami (wyniki będą nowym punktem odniesienia), <b>plan FBW</b> od początku cyklu — pierwsze 2 tygodnie tablicy tylko protokół A, w pierwszym tygodniu pomiary. W obu planach zostaje stała stabilizacja kostki, a 2 razy w tygodniu dochodzą skoki.' + jumpStartNote() + boulderReturnNote(true)
+    + ' Plan kostki zostaje w Ustawieniach na wypadek nawrotu.'
+    + `<div class="btn-row" style="margin-top:10px;"><button class="btn btn-primary" onclick="kostkaWroc('lina')">Plan na linę</button><button class="btn btn-secondary" onclick="kostkaWroc('fbw')">Plan FBW</button></div>`, true);
   return html;
+}
+/* Plan zmieniony z planu kostki przed 1.37 — liczy tygodnie od startu sprzed urazu. Jednorazowe pytanie. */
+function kostkaRestartHTML(){
+  const ks = store.get('kostkaStart', null);
+  const lina = linaOn(), done = store.get('kostkaRestartOdp', {});
+  if(kostkaOn() || !ks || done[lina ? 'lina' : 'fbw'] === ks) return '';
+  const start = store.get(lina ? 'linaStart' : 'cycleStart', null);
+  if(!start || start >= ks) return '';
+  return bannerHTML('info', '🔄', 'Po planie kostki: zacząć plan od nowa?',
+    `Twój ${lina ? 'plan na linę' : 'plan FBW'} liczy tygodnie od ${fmtDayLong(start)}, czyli sprzed urazu kostki. Po kilku tygodniach bez ściany lepiej zacząć od nowa: ${lina ? 'od tygodnia z testami — wyniki będą nowym punktem odniesienia' : 'od początku cyklu — pierwsze 2 tygodnie tablicy tylko protokół A, w pierwszym tygodniu pomiary'}. Start: ${fmtDayLong(nextPlanStart())}.` + jumpStartNote() + boulderReturnNote(lina)
+    + `<div class="btn-row" style="margin-top:10px;"><button class="btn btn-primary" onclick="kostkaRestart(true)">Zacznij od nowa</button><button class="btn btn-ghost" onclick="kostkaRestart(false)">Zostaw jak jest</button></div>`, true);
+}
+function kostkaRestart(fresh){
+  if(fresh) store.set(linaOn() ? 'linaStart' : 'cycleStart', nextPlanStart());
+  store.set('kostkaRestartOdp', {...store.get('kostkaRestartOdp', {}), [linaOn() ? 'lina' : 'fbw']: store.get('kostkaStart', null)});
+  jumpStartFromKostka();
+  store.set('kostkaKoniec', todayISO());
+  vibrate(25); renderAll();
 }
 function kostkaSetEtap(e){
   if(e < 1 || e > 6) return;
@@ -5230,7 +5406,7 @@ function kostkaRefHTML(){
     + det('Ból — ile wolno', 'W trakcie ćwiczenia najwyżej 3/10 (chwilowo 5/10 przy nowym zadaniu). Po kilku godzinach wraca do stanu wyjściowego, rano nie gorzej, bez narastającego obrzęku. Jeśli nie — cofasz się o etap na 2–3 dni.')
     + det('Orteza', '<ul><li>Tygodnie 1–2: przy każdym chodzeniu, także w domu. Zdejmujesz do siedzenia, leżenia, ćwiczeń i snu.</li><li>Od ok. 3. tygodnia: w domu bez ortezy, jeśli chodzisz bez utykania, ból najwyżej 2/10 i nie ma obrzęku.</li><li>Na zewnątrz: 4–6 tygodni, na nierównym terenie dłużej, przy sporcie 6–12 miesięcy.</li><li>Ćwiczenia na stojąco w ortezie — poza treningiem stopy, który robisz zawsze bez ortezy, przy ścianie albo krześle.</li></ul>')
     + det('Progresja', 'W danym tygodniu zmieniasz tylko jedną rzecz: ciężar albo czas albo liczbę serii.')
-    + det('Powrót do wspinania', '<ul><li>Od tygodnia 3–4 (jeśli chód i schody bez bólu): wspinanie z liną, łatwe drogi, zjazd na linie, bez zeskoków, bez zaczepiania piętą.</li><li>Od tygodnia 6–8: zaczepianie piętą i palcami stopy.</li><li>Od tygodnia 8–12, po spełnieniu kryteriów z etapu 5: bouldering — pierwsze 2–3 tygodnie niskie, łatwe problemy; schodzisz po chwytach; lądowanie obunóż na środek materaca, z dala od szwów i krawędzi; bez mocnego tarcia stopą ustawioną do środka; orteza do rozgrzewki i lądowań (albo taping, jeśli nie mieści się do buta). Kostka puchnie albo boli bardziej następnego dnia — cofasz się o tydzień.</li><li>Po powrocie na ścianę: bez zwisów z przerwami i ciągnięcia wytrzymałościowego, 1 krótka sesja siłowa palców w tygodniu, dużo łatwego wspinania.</li></ul>')
+    + det('Powrót do wspinania', '<ul><li>Od tygodnia 3–4 (jeśli chód i schody bez bólu): wspinanie z liną, łatwe drogi, zjazd na linie, bez zeskoków, bez zaczepiania piętą.</li><li>Od tygodnia 6–8: zaczepianie piętą i palcami stopy.</li><li>Od tygodnia 8–12, po spełnieniu kryteriów z etapu 5: bouldering — pierwsze 2–3 tygodnie niskie, łatwe problemy; schodzisz po chwytach; lądowanie obunóż na środek materaca, z dala od szwów i krawędzi; bez mocnego tarcia stopą ustawioną do środka; orteza do rozgrzewki i lądowań (albo taping, jeśli nie mieści się do buta). Kostka puchnie albo boli bardziej następnego dnia — cofasz się o tydzień.</li><li>Po powrocie na ścianę: bez zwisów z przerwami i ciągnięcia wytrzymałościowego, 1 krótka sesja siłowa palców w tygodniu, dużo łatwego wspinania.</li><li>Po przejściu na plan na linę albo FBW obowiązuje ich układ i ich limity palców; kryteria bulderingu z etapu 5 nadal są dobrą miarą, kiedy wrócić do bulderów blisko limitu.</li></ul>')
     + det('Kiedy zwolnić albo przerwać', '<ul><li><b>Palce:</b> ból powyżej 2–3/10 albo poranna sztywność ponad 30 min — tydzień na poprzednim poziomie. Trzask albo ostry ból u podstawy palca — natychmiast przerywasz, do lekarza.</li><li><b>Kostka:</b> ból następnego dnia wyższy o 2 punkty albo obrzęk — cofasz się o etap.</li><li><b>Barki i łokcie:</b> ból przy zwisie albo dipach — mniejsza objętość.</li></ul>')
     + det('Czerwone flagi — od razu do lekarza', '<ul><li>Nagły wzrost bólu albo obrzęku, nie możesz zrobić 4 kroków.</li><li>Ból kości na tylnej krawędzi albo szczycie kostki, albo u podstawy piątej kości śródstopia.</li><li>Ból po wewnętrznej stronie stawu albo wysoko nad kostką.</li><li>Przeskakiwanie albo trzaskanie ścięgien za kostką boczną.</li><li>Głęboki ból w stawie z blokowaniem.</li><li>Drętwienie stopy.</li><li>Ból i obrzęk łydki.</li></ul>')
     + det('Chłodzenie i ciepło', '<b>Chłodzenie:</b> po pierwszych 72 h tylko gdy boli (np. po dłuższym chodzeniu), 10–15 min przez ręcznik — nie bezpośrednio na skórę, nie zasypiasz z okładem.<br><br><b>Ciepło:</b> najwcześniej po 72 h, gdy okolica nie jest cieplejsza niż druga kostka; 10–15 min, ok. 38–40 °C, najlepiej przed ćwiczeniami ruchomości. Jeśli po ogrzewaniu pojawi się obrzęk albo większy ból — kilka dni wracasz do chłodzenia.')
@@ -5289,7 +5465,7 @@ function dayComponentHTML(dayObj, entry){
     const res = checkFingerLimits('climb');
     html += limitsBannerHTML(res);
     if(state.selectedDate <= todayISO()) html += climbCounterHTML(entry, null);
-    html += `<div class="notes-box"><b>Plan na sesję:</b> długie łatwe wspinanie ciągiem (20–30 min), powtarzanie tej samej drogi, trening odpoczywania na drodze. <span class="warn">Z bulderów schodź po chwytach — nigdy nie zeskakuj.</span></div>`;
+    html += `<div class="notes-box"><b>Plan na sesję:</b> długie łatwe wspinanie ciągiem (20–30 min), powtarzanie tej samej drogi, trening odpoczywania na drodze. <span class="warn">Z bulderów schodź po chwytach; jeśli musisz zeskoczyć — z niska, na obie stopy, na ugiętych kolanach. Nigdy z wysokości.</span></div>`;
     html += `<div style="margin-top:12px;"><button class="btn btn-primary" onclick="openClimb()">Otwórz zapis sesji</button></div>`;
     if(entry.climb) html += `<div class="meta" style="margin-top:10px;text-align:center;">✓ Sesja zapisana: ${climbSummaryTxt(entry.climb)}</div>`;
     // wyciszenie po wspinaniu — przedramiona po sesji na ścianie to priorytet
@@ -5314,12 +5490,14 @@ function dayComponentHTML(dayObj, entry){
   }
   if(dayObj.lina){
     if(dayObj.note) html += `<div class="notes-box" style="margin-top:0;">${dayObj.note}</div>`;
+    html += jumpsDroppedHTML(dayObj);
     html += blocksListHTML(dayObj.blocks, entry);
     html += `<div class="meta" style="margin-top:14px;">Jeśli zabraknie czasu: najpierw skracasz mobilność, potem odpuszczasz ostatnie ćwiczenie (to z rotacji).</div>`;
     return html;
   }
+  html += jumpsDroppedHTML(dayObj);
   html += blocksListHTML(dayObj.blocks, entry);
-  html += `<div class="meta" style="margin-top:14px;">Kolejność: rozgrzewki → palce (na świeżo) → reszta. Jeśli zabraknie czasu, jako pierwsze odpuszczasz ostatnie ćwiczenie (to z rotacji) — nigdy chwytotablicy, podciągania ani dipów.</div>`;
+  html += `<div class="meta" style="margin-top:14px;">Kolejność: rozgrzewki → kostka (stabilizacja i skoki) → palce (na świeżo) → reszta. Jeśli zabraknie czasu, jako pierwsze odpuszczasz ostatnie ćwiczenie (to z rotacji) — nigdy chwytotablicy, podciągania ani dipów.</div>`;
   return html;
 }
 
@@ -5406,6 +5584,8 @@ function renderToday(){
 
   if(planned.lina) html += linaTodayHTML(iso);
   if(planned.kostka) html += kostkaTodayHTML(iso);
+  html += kostkaRestartHTML();
+  if(!planned.lina && !planned.kostka && planned.pos && planned.pos.beforeStart) html += bannerHTML('info', '💪', 'Plan FBW startuje ' + fmtDayLong(getCycleStart()), 'Do tego dnia nic nie jest zaplanowane. Datę startu zmienisz w Ustawieniach → Program treningowy.');
   const pos = planned.pos;
   if(pos && pos.deload && !overridden){
     html += bannerHTML('warn', '🪫', 'Tydzień odciążeniowy (deload)',
@@ -6220,7 +6400,7 @@ function renderTools(){
   const groups = {A:[], B:[], C:[], G:[], L:[], K:[], X:[]};
   exercises.forEach(r => {
     const id = r.data.id, e = eNum(r);
-    if(e != null) groups[e <= 13 ? 'A' : e <= 22 ? 'B' : 'C'].push(r);
+    if(e != null) groups[(e <= 13 || e === 31) ? 'A' : e <= 22 ? 'B' : 'C'].push(r);
     else if(id[0] === 'G') groups.G.push(r);
     else if(id[0] === 'L') groups.L.push(r);
     else if(id[0] === 'K') groups.K.push(r);
@@ -6400,10 +6580,14 @@ function aiLevels(){
     const L = LADDERS[id], s = L.steps;
     const idx = Math.min(Math.max(0, getLevel(id, L.def)), s.length - 1);
     let t = '• '+s[idx].name+': poziom '+(idx+1)+' z '+s.length+(L.progressive
-      ? (idx === L.def ? ' (stopień startowy)' : ' (start: '+s[L.def].name+'; wyżej tylko bez objawów ze strony ścięgna)')
+      ? (idx === L.def ? ' (stopień startowy)' : ' (start: '+s[L.def].name+'; wyżej tylko bez objawów ze strony '+(L.gate ? L.gate.ai : 'ścięgna')+')')
       : (idx === L.def ? ' (jak w planie)' : ' (w planie: '+s[L.def].name+')'));
     t += '; niżej: '+(idx > 0 ? s[idx-1].name : '—')+'; wyżej: '+(idx < s.length - 1 ? s[idx+1].name : '—');
-    if(PROGRESS_NO_UP.has(id)) t += ' [bez przechodzenia wyżej — Achilles]';
+    if(L.gate && !L.progressive && idx < s.length - 1) t += ' [wyżej tylko bez objawów ze strony '+L.gate.ai+']';
+    const nn = stepNeeds(s[idx + 1]);
+    if(nn) t += ' [następny stopień dopiero po wspięciach: '+LADDERS[nn.id].steps[nn.lvl].name+']';
+    if(PROGRESS_NO_UP.has(id)) t += ' [bez propozycji „wyżej"]';
+    if(kostkaOn() && (id === 'E31' || id === 'E3')) t += ' [w planie kostki wstrzymane]';
     return t;
   });
 }
@@ -6411,6 +6595,7 @@ function aiProposals(){
   const entries = allEntries(), dismissed = store.get('progressDismissed', {});
   const out = [];
   for(const id of Object.keys(LADDERS)){
+    if(kostkaOn() && (id === 'E31' || id === 'E3')) continue;   // w planie kostki wstrzymane
     const f = GLOBAL_REGISTRY[id];
     const p = f ? progressionProposal(f.data, entries, dismissed) : null;
     if(p) out.push('• '+f.data.name+': '+(p.dir === 'up' ? 'stopień wyżej' : 'stopień niżej')+' (sesje '+aiDate(p.dates[0])+' i '+aiDate(p.dates[1])+')');
@@ -6456,7 +6641,7 @@ function claudeSummary(days, today){
   if(lina){
     const ls = linaStage(mondayOf(today));
     L.push('Program: plan na drogi z liną (wytrzymałość tlenowa przedramion i ekonomia ruchu). Dziś ('+aiDay(today)+'): '+ls.label+(ls.repeats && ls.repeats.length ? '; tygodnie powtórzone z braku sesji na ścianie: '+ls.repeats.length : '')+'.');
-    L.push('Układ tygodnia: pon — bouldering (albo czw), wt — dom A (antagoniści, przysiad jednonóż, core, mobilność, oddech), śr — ściana: wytrzymałość (obwody + interwały na automacie), czw — wolne, pt — chwytotablica 10/5 + core, sob — dom B (noga, dipy, podciąganie, łokcie, stopy), nd — wolne. Cykl 8 tygodni: tydz. 1–3 baza, 4 lżejszy, 5–7 trudniejsze drogi w parach (pompa 7–8/10), 8 lżejszy + testy (A automat, B obwód, C oddech, D palce). Aplikacja sama przelicza tydzień po dodatkowym, zmienionym albo niezrobionym dniu.');
+    L.push('Układ tygodnia: pon — bouldering (albo czw), wt — dom A (skoki, antagoniści, przysiad jednonóż, core, mobilność, oddech), śr — ściana: wytrzymałość (obwody + interwały na automacie), czw — wolne, pt — chwytotablica 10/5 + core, sob — dom B (skoki, noga, dipy, podciąganie, łokcie, stopy), nd — wolne. Stabilizacja kostki w dniach domowych A i B oraz w dniu tablicy; skoki tylko w dniach domowych A i B. Cykl 8 tygodni: tydz. 1–3 baza, 4 lżejszy, 5–7 trudniejsze drogi w parach (pompa 7–8/10), 8 lżejszy + testy (A automat, B obwód, C oddech, D palce). Aplikacja sama przelicza tydzień po dodatkowym, zmienionym albo niezrobionym dniu.');
   } else if(kostkaOn()){
     const kw = kostkaWeek(today), km = kostkaMax(), ke = kostkaEtap();
     L.push('Program: plan na czas urazu kostki (skręcenie stawu skokowego do środka, naderwanie II stopnia więzadła piętowo-strzałkowego, przewlekle niewydolne więzadło skokowo-strzałkowe przednie; orteza półsztywna; ok. 8 tygodni bez ściany). Dziś ('+aiDay(today)+'): '+(kw === 0 ? 'przed startem planu' : 'tydzień '+Math.min(kw, 8)+' z 8'+(kw > 8 ? ' (po planie)' : ''))+'; trening stopy: etap '+ke+' z 6 ('+KOSTKA_ETAPY[ke].name.toLowerCase()+').'
@@ -6464,7 +6649,7 @@ function claudeSummary(days, today){
     L.push('Układ tygodnia: pon — siła palców (zwisy, ciągnięcie na wadze), wt — pchanie, mięśnie przeciwne, brzuch, śr — wytrzymałość przedramion (7 s / 3 s przy 35–40%), czw — ciągnięcie i nogi, pt — stopa i rozciąganie, sob — zwisy z przerwami 10/5, nd — wolne. Codziennie trening stopy (etapy 1–6 wg kryteriów), część siłowa stopy wt/czw/pt/sob. Tydzień 6 lżejszy (połowa), pomiar siły w tyg. 1, 4, 8, test 7/3 przy 60% w tyg. 4 i 8.');
   } else {
     L.push('Dziś ('+aiDay(today)+'): cykl '+(p.cycleIndex+1)+', tydzień '+p.weekInCycle+' z 2 ('+p.planWeek+'. tydzień planu)'+(p.deload ? ' — tydzień odciążeniowy (deload)' : '')+'.');
-    L.push('Układ planu: makrocykl 14 dni. Tydzień 1: pon — blok nóg + core; wt i sob — wspinanie (lina i/lub bouldering); czw — moduł siłowy + chwytotablica; pozostałe dni wolne. Tydzień 2: pon, śr, pt — moduły siłowe (kolejka A→B→C) + chwytotablica, bez wspinania. Co trzeci cykl tydzień 2 to deload: połowa serii, bez chwytotablicy.');
+    L.push('Układ planu: makrocykl 14 dni. Tydzień 1: pon — blok nóg + core; wt i sob — wspinanie (lina i/lub bouldering); czw — moduł siłowy + chwytotablica; pozostałe dni wolne. Tydzień 2: pon, śr, pt — moduły siłowe (kolejka A→B→C) + chwytotablica, bez wspinania. Co trzeci cykl tydzień 2 to deload: połowa serii, bez chwytotablicy. Na początku dni siłowych stabilizacja kostki, a 2 razy w tygodniu także skoki (tydz. 1: pon i czw, tydz. 2: pon i pt).');
   }
   L.push('', '=== POZIOMY ĆWICZEŃ (warianty dostępne w aplikacji) ===', ...aiLevels());
   L.push('', '=== MOJE TRENINGI: ostatnie '+days+' dni ('+aiDate(aiShift(today, -(days - 1)))+'–'+aiDate(today)+') ===');
@@ -6481,8 +6666,11 @@ function claudeSummary(days, today){
   if(lina) L.push('• Palce (plan na linę): maks. 3 intensywne dni na 7 (bouldering, sesja na ścianie, testy, prowadzenie, chwytotablica 10/5); sesja lekka na ścianie (pompa ≤2–3/10) się nie liczy, ale w jej dniu i nazajutrz bez tablicy. Ok. 48 h między intensywnymi dniami. Co najmniej jeden dzień w tygodniu całkiem wolny. Po 8 tygodniach zwisów 2 tygodnie przerwy od tablicy.');
   else L.push('• Palce: maks. 3 intensywne dni na 7 (wspinanie + chwytotablica B, C, C+ lub własna). Dwie intensywne dzień po dniu są zabronione; dzień po intensywnej najwyżej lekka tablica (protokół A lub D). Co najmniej 48 h między wspinaniem a intensywną tablicą. Tablica tylko na początku jednostki, na świeżych palcach.');
   L.push('• Intensywne dni dla palców w ostatnich 7 dniach: '+aiFingerWeek(today)+'.');
-  L.push('• Kostka: skręcenie do środka jesienią 2026 (naderwanie II st. więzadła piętowo-strzałkowego, przewlekle niewydolne więzadło skokowo-strzałkowe przednie), wygojona; w planach FBW i na linę stały blok stabilizacji 2–3 razy w tygodniu (równowaga, mięśnie strzałkowe, zejście ze stopnia z zatrzymaniem; bez skoków).');
-  L.push('• Achilles (przebyte zapalenie ścięgna): z bulderów schodzę po chwytach, bez zeskoków; żadnych ćwiczeń z wyskokami; pistol squat bez przechodzenia wyżej; wspięcia na palce: '+calfLevelTxt()+' (drabinka od obunóż do jednonóż z deficytem; stopień wyżej tylko bez objawów ze strony ścięgna).');
+  const ks = store.get('kostkaStart', null);
+  const ko = kostkaOn();
+  if(ko) L.push('• Kostka (plan na czas urazu): skoki tylko te z treningu stopy, od etapu 4 (teraz etap '+kostkaEtap()+' z 6); drabinka skoków i pistol z planu głównego wstrzymane do końca planu kostki — bez zmian ich poziomu.');
+  else L.push('• Kostka: skręcenie do środka jesienią 2026'+(ks ? ' (plan na czas urazu od '+aiDate(ks)+'.'+ks.slice(0, 4)+')' : '')+' — naderwanie II st. więzadła piętowo-strzałkowego, przewlekle niewydolne więzadło skokowo-strzałkowe przednie; bez objawów, normalny trening. W planach FBW, na linę i z gumami stały blok stabilizacji 2–3 razy w tygodniu (równowaga, mięśnie strzałkowe, zejście ze stopnia z zatrzymaniem) i 2 razy w tygodniu skoki, nigdy dzień po dniu: '+jumpLevelTxt()+' (drabinka 8 stopni: obunóż → zeskok ze stopnia → na jednej nodze → skok w dal i potrójny na jednej nodze; skoki na jednej nodze dopiero po wspięciach na palce na jednej nodze; stopień wyżej tylko przy bólu Achillesa i kostki najwyżej 2/10 w trakcie i następnego ranka, bez obrzęku, bez uczucia uciekania kostki i bez dłuższej porannej sztywności Achillesa; ból powyżej 5/10 albo obrzęk — stopień niżej).');
+  L.push('• Achilles (przebyte zapalenie ścięgna, bez objawów od ponad 2 lat): z bulderów schodzę po chwytach (zeskok tylko z niska, na obie stopy); '+(ko ? '' : 'skoki tylko według drabinki w aplikacji, 2 razy w tygodniu, nie dzień po dniu, z warunkiem podanym przy kostce; ')+'pistol i wspięcia — stopień wyżej tylko bez objawów ze strony ścięgna (poranna sztywność nie dłuższa niż zwykle, bez bólu przy ucisku, bez bólu następnego dnia); wspięcia na palce: '+calfLevelTxt()+' (drabinka od obunóż do jednonóż z deficytem; stopień wyżej tylko bez objawów ze strony ścięgna).');
   L.push('• Dipy: '+(SETTINGS.dipsDepth === '90' ? 'do kąta prostego' : 'stop na 100–110°')+'; nie w dobie po mocnym wspinaniu.');
   if(!lina) L.push('• Maks. 5 jednostek siłowych na 14 dni.');
   L.push('', '=== PROŚBA ===');
@@ -6570,7 +6758,7 @@ function renderDipsWidthInfo(){
     : 'Wpisz obie wartości, żeby opis dipów pokazywał, o ile stacja różni się od Twoich barków.';
 }
 function loadSettingsForm(){
-  document.getElementById('calfLevelInfo').innerHTML = `<b>Wspięcia na palce (Achilles):</b> ${calfLevelTxt()}. Stopień wyżej tylko bez objawów ze strony ścięgna.`;
+  document.getElementById('calfLevelInfo').innerHTML = `<b>Wspięcia na palce (Achilles):</b> ${calfLevelTxt()}. Stopień wyżej tylko bez objawów ze strony ścięgna.<br><b>Skoki (Achilles i kostka):</b> ${jumpLevelTxt()}. Stopień wyżej tylko bez objawów ze strony Achillesa i kostki; skoki na jednej nodze po wspięciach na jednej nodze.`;
   document.getElementById('setDips').value = SETTINGS.dipsDepth;
   document.getElementById('setStationWidth').value = SETTINGS.stationWidthCm ?? '';
   document.getElementById('setShoulderWidth').value = SETTINGS.shoulderWidthCm ?? '';
